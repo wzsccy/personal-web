@@ -178,7 +178,7 @@
 
     const visible = data.projects.filter((p) => {
       if (state.activeSkill) {
-        return (p.skillKeys || []).includes(state.activeSkill);
+        return (p.stack || []).includes(state.activeSkill);
       }
       return state.projectFilter === "all" || p.kind === state.projectFilter;
     });
@@ -278,7 +278,12 @@
                 ${pick(p.highlights).map((item) => `<li>${item}</li>`).join("")}
               </ul>
               <div class="tag-row">
-                ${p.stack.map((s) => `<span class="tag">${s}</span>`).join("")}
+                ${p.stack
+                  .map(
+                    (s) =>
+                      `<button type="button" class="skill-tag-btn" aria-pressed="${state.activeSkill === s}" data-card-skill="${s}">${s}</button>`
+                  )
+                  .join("")}
               </div>
               <div class="project-actions">
                 ${
@@ -314,6 +319,15 @@
       btn.addEventListener("click", () => {
         state.projectModes[btn.dataset.modePid] = btn.dataset.mode;
         renderProjects();
+      });
+    });
+
+    listEl.querySelectorAll("[data-card-skill]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.cardSkill;
+        state.activeSkill = state.activeSkill === key ? null : key;
+        renderProjects();
+        renderSkills();
       });
     });
 
@@ -380,7 +394,12 @@
       <p class="edu-courses">${t().eduCourses}</p>
     `;
 
-    const allSkillKeys = new Set(data.projects.flatMap((p) => p.skillKeys || []));
+    const skillCounts = {};
+    data.projects.forEach((p) => {
+      (p.stack || []).forEach((s) => {
+        skillCounts[s] = (skillCounts[s] || 0) + 1;
+      });
+    });
 
     document.getElementById("skillGroups").innerHTML = data.skillGroups
       .map((g) => `
@@ -389,8 +408,8 @@
           <div class="tag-row">
             ${g.items
               .map((item) =>
-                allSkillKeys.has(item)
-                  ? `<button type="button" class="skill-tag-btn" aria-pressed="${state.activeSkill === item}" data-skill-key="${item}">${item}</button>`
+                skillCounts[item]
+                  ? `<button type="button" class="skill-tag-btn" aria-pressed="${state.activeSkill === item}" data-skill-key="${item}">${item}<span class="skill-count">${skillCounts[item]}</span></button>`
                   : `<span class="tag">${item}</span>`
               )
               .join("")}

@@ -234,8 +234,7 @@ window.PORTFOLIO_DATA = {
           "Responsive Tkinter UI with background worker thread, live log streaming, and decoupled local JSON parameters"
         ]
       },
-      stack: ["Python", "Tkinter", "NumPy", "Pandas", "SciPy (KDTree)", "OpenPyXL", "PyInstaller"],
-      skillKeys: ["Python", "Tkinter", "NumPy", "Pandas", "SciPy (KDTree)", "多进程 / 多线程"],
+      stack: ["Python", "Tkinter", "NumPy", "Pandas", "SciPy (KDTree)", "AHP / 灰关联度分析", "OpenPyXL", "PyInstaller", "多进程 / 多线程"],
       repoUrl: "https://github.com/wzsccy/stamping-process-optimizer",
       imageLight: "assets/projects/chongya-gui.png",
       imageDark: "assets/projects/chongya-gui.png",
@@ -309,8 +308,7 @@ window.PORTFOLIO_DATA = {
           "Built Accuracy/F1/MAE/Corr evaluation suite and extended REST API + Kafka streaming inference"
         ]
       },
-      stack: ["Python", "PyTorch", "BERT", "Whisper", "OpenCV", "FastAPI", "Flask", "Kafka"],
-      skillKeys: ["Python", "PyTorch", "BERT / Transformer", "MISA 多模态融合", "OpenCV", "Whisper", "FastAPI / Flask", "Kafka", "SQL"],
+      stack: ["Python", "PyTorch", "BERT / Transformer", "MISA 多模态融合", "Whisper", "OpenCV", "FastAPI / Flask", "Kafka", "SQL"],
       repoUrl: "https://github.com/wzsccy/misa-multimodal-sentiment",
       imageLight: "assets/diagrams/misa-workflow-light.svg",
       imageDark: "assets/diagrams/misa-workflow-dark.svg",
@@ -381,8 +379,7 @@ torch.nn.utils.clip_grad_value_(params, self.train_config.clip)`
           "Ships as an npm CLI with a built-in Claude Code SKILL.md for agent-driven report generation"
         ]
       },
-      stack: ["Node.js", "JavaScript", "docx", "Python", "JSON Config", "Claude Code Skill"],
-      skillKeys: ["JavaScript (Node.js)", "Python", "Linux / Git / GitHub", "Codex / Claude Code"],
+      stack: ["JavaScript (Node.js)", "Python", "docx / JSON 配置", "Codex / Claude Code", "Linux / Git / GitHub"],
       repoUrl: "https://github.com/wzsccy/experiment-report-gen",
       imageLight: "assets/diagrams/exp-report-workflow-light.svg",
       imageDark: "assets/diagrams/exp-report-workflow-dark.svg",
@@ -459,7 +456,6 @@ torch.nn.utils.clip_grad_value_(params, self.train_config.clip)`
         ]
       },
       stack: ["Python", "PyTorch", "YOLOv5", "PyQt5", "OpenCV", "CUDA"],
-      skillKeys: ["Python", "PyTorch", "OpenCV", "多进程 / 多线程", "Scikit-learn"],
       repoUrl: null,
       imageLight: "assets/projects/yolov5-gui-result.png",
       imageDark: "assets/projects/yolov5-gui-result.png",
@@ -563,16 +559,16 @@ finally:
       items: ["Python", "JavaScript (Node.js)", "C++", "Java", "SQL"]
     },
     {
-      title: { zh: "人工智能与多模态", en: "AI & Multimodal ML" },
-      items: ["PyTorch", "Scikit-learn", "BERT / Transformer", "MISA 多模态融合", "OpenCV", "Whisper"]
+      title: { zh: "人工智能与视觉 / 多模态", en: "AI, CV & Multimodal ML" },
+      items: ["PyTorch", "YOLOv5", "BERT / Transformer", "MISA 多模态融合", "OpenCV", "Whisper", "CUDA", "Scikit-learn"]
     },
     {
       title: { zh: "数据处理与科学计算", en: "Data & Scientific Computing" },
-      items: ["NumPy", "Pandas", "SciPy (KDTree)", "PySpark", "AHP / 灰关联度分析"]
+      items: ["NumPy", "Pandas", "SciPy (KDTree)", "AHP / 灰关联度分析", "OpenPyXL", "PySpark"]
     },
     {
       title: { zh: "软件工程与工具链", en: "Software & Tooling" },
-      items: ["FastAPI / Flask", "Kafka", "Tkinter", "Linux / Git / GitHub", "多进程 / 多线程", "Codex / Claude Code"]
+      items: ["PyQt5", "Tkinter", "FastAPI / Flask", "Kafka", "docx / JSON 配置", "PyInstaller", "多进程 / 多线程", "Codex / Claude Code", "Linux / Git / GitHub"]
     }
   ]
 };

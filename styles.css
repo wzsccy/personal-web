@@ -881,6 +881,20 @@ img {
   color: var(--on-brand);
 }
 
+.skill-count {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  background: var(--bg-elevated);
+  color: var(--fg-subtle);
+}
+
+.skill-tag-btn[aria-pressed="true"] .skill-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--on-brand);
+}
+
 /* QR Code Modal */
 .qr-panel {
   width: min(360px, 100%);
