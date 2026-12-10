@@ -1,5 +1,7 @@
 # Personal Portfolio Website
 
+简体中文 | [English](README.en.md)
+
 一个零构建、纯静态的个人作品集与技术展示站点，基于原生 HTML5、CSS3 与 JavaScript 构建，采用数据与视图分离架构，可直接托管于 GitHub Pages。
 
 - **在线预览**：https://wzsccy.github.io/personal-web/
@@ -79,3 +81,9 @@ npx serve .
 1. 将仓库推送至 GitHub 的 `main` 分支。
 2. 打开仓库 **Settings → Pages**。
 3. 在 **Build and deployment** 中选择 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)` 并保存，等待构建完成即可通过 GitHub Pages 访问。
+
+---
+
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。
