@@ -250,7 +250,7 @@
                    .map(
                      (qa) => `
                        <div>
-                         <div class="qa-q">Q: ${qa.q}</div>
+                         <div class="qa-q">${qa.q}</div>
                          <p class="qa-a">${qa.a}</p>
                        </div>
                      `

@@ -94,7 +94,7 @@ window.PORTFOLIO_DATA = {
       tabVisualAlt: "初始工作台",
       tabVisualResult: "实时识别结果",
       tabCode: "核心代码",
-      deepDiveToggle: "架构权衡与面试深挖",
+      deepDiveToggle: "核心设计决策",
       skillFilterHint: "点击任意技能标签，即可筛选对应项目",
       skillFilterActive: "当前按技能筛选",
       clearFilter: "清除筛选",
@@ -146,7 +146,7 @@ window.PORTFOLIO_DATA = {
       tabVisualAlt: "Initial UI",
       tabVisualResult: "Live Detection",
       tabCode: "Code Peek",
-      deepDiveToggle: "Architecture Trade-offs & Interview Q&A",
+      deepDiveToggle: "Engineering Decisions",
       skillFilterHint: "Click any skill tag to filter matching projects",
       skillFilterActive: "Filtered by skill",
       clearFilter: "Clear filter",
@@ -265,22 +265,22 @@ window.PORTFOLIO_DATA = {
       deepDive: {
         zh: [
           {
-            q: "为什么采用子进程隔离原生 lsreader，而不是用线程 + try/except？",
-            a: "原生 C/C++ 读取库在遇到损坏或分卷缺失的 d3plot 文件时可能触发底层段错误（segfault），Python 线程无法捕获进程级崩溃；通过子进程隔离，单个方案失败后可安全跳过并记录日志，确保批量任务与桌面界面不中断。"
+            q: "原生读取库的进程级容错隔离",
+            a: "原生 C/C++ 读取库在遇到损坏或分卷缺失的 d3plot 文件时可能触发底层段错误，线程级异常捕获无法拦截进程崩溃；采用子进程隔离后，单个异常方案可安全跳过并落盘日志，确保批量任务与桌面界面稳定运行。"
           },
           {
-            q: "为什么将材料曲线与 AHP 权重抽离到本地 JSON 配置？",
-            a: "将工程敏感参数与程序逻辑完全解耦，既保护真实材料数据与评价权重不进入代码仓库，又让工具无需重打包即可适配不同板料与工艺试验。"
+            q: "工程敏感参数与程序逻辑解耦",
+            a: "将材料成形极限曲线系数与 AHP 判断矩阵抽离至本地 JSON 配置文件，既保证真实工程数据不进入代码仓库，又支持在不重新打包的前提下灵活适配不同板料与试验批次。"
           }
         ],
         en: [
           {
-            q: "Why isolate native lsreader in a subprocess instead of catching exceptions in threads?",
-            a: "Native C/C++ parsers can trigger segfaults on truncated d3plot volumes that Python try/except cannot catch. Subprocess isolation allows failed cases to skip safely without crashing the GUI."
+            q: "Subprocess Isolation for Native d3plot Parsing",
+            a: "Native C/C++ readers can trigger segfaults on truncated volumes that Python try/except cannot catch. Isolating each case in a subprocess ensures corrupt files skip safely without crashing the GUI."
           },
           {
-            q: "Why decouple forming-limit curves and AHP matrices into local JSON?",
-            a: "Separating material parameters from code keeps proprietary engineering data out of Git while allowing teams to swap materials without rebuilding the desktop executable."
+            q: "Decoupling Material Parameters from Application Code",
+            a: "Externalizing forming-limit curves and AHP matrices into local JSON keeps proprietary engineering data out of Git and lets teams switch materials without rebuilding the executable."
           }
         ]
       }
@@ -337,22 +337,22 @@ torch.nn.utils.clip_grad_value_(params, self.train_config.clip)`
       deepDive: {
         zh: [
           {
-            q: "MISA 的四项损失函数各自解决什么问题？",
-            a: "Task 损失负责情感分类/回归主目标；Similarity（CMD/Domain）拉近三模态在共享子空间的分布差距；Diff 正交约束防止共享特征与私有特征冗余；Recon 重构损失保证投影过程不丢失原始语义信息。"
+            q: "四项损失函数的解耦与联合优化",
+            a: "Task 损失驱动情感分类与强度回归主目标；Similarity（CMD/Domain）对齐三模态在共享子空间的分布；Diff 正交约束减少共享特征与私有特征冗余；Recon 重构损失防止特征投影过程中的语义坍塌。"
           },
           {
-            q: "为什么在复现训练之外扩展 FastAPI / Flask + Kafka 链路？",
-            a: "将离线的视频特征提取（OpenCV + Whisper）与模型推理拆分为可异步消费的服务链路，解决长视频同步请求超时问题，同时将预测结果结构化落库以便回溯。"
+            q: "离线特征提取与异步流式服务拆分",
+            a: "在模型复现基础上扩展 FastAPI / Flask 接口与 Kafka 消息队列，将耗时的 OpenCV/Whisper 音视频特征提取转为异步消费链路，避免长视频同步请求超时并实现推理结果结构化落库。"
           }
         ],
         en: [
           {
-            q: "What role does each of the 4 MISA losses play?",
-            a: "Task loss drives sentiment prediction; Similarity (CMD/Domain) aligns shared representations across modalities; Diff enforces orthogonality between invariant and private spaces; Recon preserves original information."
+            q: "Joint Optimization Across Four Loss Objectives",
+            a: "Task loss drives sentiment prediction; Similarity (CMD/Domain) aligns shared representations; Diff enforces orthogonality between invariant and private spaces; Recon prevents information collapse."
           },
           {
-            q: "Why add FastAPI/Flask + Kafka on top of the research codebase?",
-            a: "Decoupling heavy audio/video feature extraction (OpenCV + Whisper) into async message queues prevents request timeouts and enables persistent result storage."
+            q: "Async Streaming Decoupling via FastAPI & Kafka",
+            a: "Moving heavy OpenCV/Whisper feature extraction behind Kafka queues prevents synchronous HTTP timeouts on long videos and enables structured database persistence."
           }
         ]
       }
@@ -412,22 +412,22 @@ torch.nn.utils.clip_grad_value_(params, self.train_config.clip)`
       deepDive: {
         zh: [
           {
-            q: "为什么采用 Node.js + Python 混合方案，而不是纯单语言？",
-            a: "Node.js 的 `docx` 库声明式构建正文、表格与图注非常干净；而复用学校已有 `.docx` 封面模板与 XML 结构校验用 Python 脚本处理更稳妥，职责拆分清晰。"
+            q: "Node.js 排版生成与 Python 校验的职责拆分",
+            a: "使用 Node.js `docx` 库以声明式结构生成章节、表格与图注，同时交由独立 Python 脚本处理已有 `.docx` 封面模板合并与输出结构校验，兼顾开发效率与文档兼容性。"
           },
           {
-            q: "内置 SKILL.md 带来什么工程价值？",
-            a: "把 CLI 参数约束与 JSON Schema 写成标准 Skill 规范，AI Coding Agent（如 Claude Code / Codex）只需读取训练产出的 `results.json` 即可自动组装配置并生成带校验的 Word 报告。"
+            q: "面向 AI Agent 的标准 Skill 封装",
+            a: "将 CLI 调用约定与 JSON Schema 沉淀为仓库内置的 `SKILL.md`，使 Claude Code / Codex 等编程助手能够直接读取训练产出的 `results.json`，端到端生成通过校验的规范报告。"
           }
         ],
         en: [
           {
-            q: "Why combine Node.js and Python instead of a single language?",
-            a: "Node.js `docx` excels at declarative document generation, while Python handles merging existing Word cover templates and post-generation XML verification cleanly."
+            q: "Hybrid Node.js Generation & Python Verification",
+            a: "Node.js `docx` handles declarative section, table, and figure generation cleanly, while dedicated Python scripts manage Word cover-template merging and post-build XML verification."
           },
           {
-            q: "What value does bundling SKILL.md add?",
-            a: "Documenting the JSON schema and CLI contract as an agent skill lets Claude Code / Codex turn raw training `results.json` into verified Word reports automatically."
+            q: "Agent-Ready Packaging via Built-in SKILL.md",
+            a: "Documenting the JSON schema and CLI contract as a reusable skill lets coding agents turn raw `results.json` metrics into verified `.docx` reports automatically."
           }
         ]
       }
@@ -488,22 +488,22 @@ finally:
       deepDive: {
         zh: [
           {
-            q: "除了跑通 YOLOv5 推理，桌面端做了哪些工程化设计？",
-            a: "针对野生鸟类监测场景设计了完整闭环：CUDA GPU 加速推理、单图/视频/摄像头多输入源切换、置信度分层与干扰风险复核建议、以及带缩略图的历史识别记录持久化。"
+            q: "面向业务闭环的桌面端推理架构",
+            a: "在 YOLOv5 CUDA GPU 加速推理之外，构建了单图/视频/摄像头多源切换、置信度分层、干扰风险复核建议及带缩略图的历史记录管理，形成完整的桌面可视化应用。"
           },
           {
-            q: "小样本鸟类数据集如何缓解过拟合？",
-            a: "编写了独立的数据爬取与离线增强脚本（`data_augmentation.py`），结合 YOLOv5 的 Mosaic、HSV 扰动与早停策略，并在验证集上持续监控 Precision / Recall / mAP 曲线。"
+            q: "小样本场景的数据增强与训练收敛控制",
+            a: "编写独立数据采集与离线增强脚本（`data_augmentation.py`），结合 Mosaic、HSV 色彩扰动与早停策略，在验证集上持续跟踪 Precision / Recall / mAP 指标以缓解过拟合。"
           }
         ],
         en: [
           {
-            q: "What engineering work went beyond standard YOLOv5 inference?",
-            a: "Built a full desktop workflow: CUDA acceleration, image/video/webcam modes, confidence-tiered disturbance review suggestions, and thumbnail-indexed detection history."
+            q: "End-to-End Desktop Inference Workflow",
+            a: "Beyond CUDA-accelerated YOLOv5 inference, the PyQt5 workbench integrates image/video/webcam modes, confidence-tiered disturbance suggestions, and thumbnail-indexed history records."
           },
           {
-            q: "How did you handle limited wildlife training samples?",
-            a: "Built custom collection and augmentation scripts (`data_augmentation.py`) combined with YOLOv5 Mosaic/HSV augmentation and early stopping."
+            q: "Data Augmentation for Small Wildlife Datasets",
+            a: "Built custom collection and offline augmentation scripts (`data_augmentation.py`) paired with Mosaic/HSV transforms and early stopping to control overfitting."
           }
         ]
       }
