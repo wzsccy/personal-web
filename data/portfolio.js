@@ -46,14 +46,12 @@ window.PORTFOLIO_DATA = {
       downloadZh: "中文简历 PDF",
       downloadEn: "English CV",
       scrollHint: "进入作品集",
-      rolesTitle: "目标岗位匹配",
-      rolesMeta: "数据来源：vw-jd-query（VCTC / CARIAD 合肥 63 条实习岗快照 · 2026-12-08）",
-      rolesNote: "基于完整简历文本的同义词归一 TF-IDF 与词表重合度分析，仅用于能力对标，不代表录用概率。",
-      matchScore: "匹配分",
-      matchedKeywords: "命中关键词",
-      jdHighlights: "岗位核心职责",
-      projectMapping: "我的项目对标",
-      openJd: "查看原招录链接",
+      rolesTitle: "求职方向与能力对标",
+      rolesMeta: "面向智能网联 · 汽车软件研发 · AI 工程应用实习岗位",
+      rolesNote: "岗位能力要求提炼自 vw-jd-query（VCTC / CARIAD 合肥研发与测试实习岗位池），聚焦团队真实工程诉求与个人项目实证。",
+      demandLabel: "团队核心诉求",
+      evidenceLabel: "个人交付实证",
+      jumpProject: "查看对应项目",
       projectsTitle: "项目作品",
       filterAll: "全部 (4)",
       filterGui: "桌面界面截图 (2)",
@@ -82,14 +80,12 @@ window.PORTFOLIO_DATA = {
       downloadZh: "Chinese Resume",
       downloadEn: "English CV",
       scrollHint: "Enter Portfolio",
-      rolesTitle: "Target Role Alignment",
-      rolesMeta: "Source: vw-jd-query (63 VCTC / CARIAD Hefei intern JDs · 2026-12-08)",
-      rolesNote: "Computed via synonym-normalized TF-IDF + term overlap against the full resume text. Reflects skill alignment only, not hiring odds.",
-      matchScore: "Match",
-      matchedKeywords: "Matched Signals",
-      jdHighlights: "Core Responsibilities",
-      projectMapping: "Relevant Project Evidence",
-      openJd: "Open Moka JD",
+      rolesTitle: "Target Focus & Role Readiness",
+      rolesMeta: "Seeking Internships in Automotive Software R&D · Connected Vehicles · AI Engineering",
+      rolesNote: "Competency pillars distilled from vw-jd-query (VCTC / CARIAD Hefei R&D & QA intern JDs), mapped directly to delivered projects.",
+      demandLabel: "Team Needs",
+      evidenceLabel: "Delivered Evidence",
+      jumpProject: "View Project",
       projectsTitle: "Selected Projects",
       filterAll: "All (4)",
       filterGui: "Live GUI Screenshot (2)",
@@ -115,106 +111,54 @@ window.PORTFOLIO_DATA = {
     }
   },
 
-  targetRoles: [
+  rolePillars: [
     {
-      id: "43012360",
-      title: "Hefei_AI Agent Intern",
-      company: "CARIAD",
-      category: { zh: "研发 · 本科可投", en: "R&D · Bachelor Eligible" },
-      directions: ["AI-LLM", "SRE-adjacent", "汽车软件研发"],
-      score: 67.3,
-      url: "https://app.mokahr.com/campus-recruitment/vwa/142785#/job/fced8f22-d8a0-4a7d-9d9b-6bd790d6f87f",
-      matchedTerms: ["Python", "JavaScript / Node.js", "AI Agent", "Kafka 消息队列", "REST / SSE", "工具调用"],
-      responsibilities: {
-        zh: [
-          "参与内部 AI 提效工具及 Agent 平台后端架构设计与核心开发，覆盖工具调用与流程编排。",
-          "通过 API / MCP / 插件机制打通知识库、代码仓库与办公数据平台。",
-          "建设异步任务链路与评测体系，保障高可靠执行与可观测性。"
-        ],
-        en: [
-          "Build backend services for internal AI productivity tools and Agent orchestration platforms.",
-          "Integrate knowledge bases, code repositories, and data platforms via API / MCP / plugins.",
-          "Design reliable asynchronous execution pipelines and evaluation metrics."
-        ]
+      id: "ai-agent-tooling",
+      badge: { zh: "方向 01 · AI 工程与自动化", en: "Track 01 · AI & Automation" },
+      title: { zh: "AI Agent 与研发效能工具开发", en: "AI Agent & Engineering Tooling" },
+      targetRef: { zh: "对标方向：AI Agent 研发 / 功能安全自动化工具（CARIAD · VCTC）", en: "Aligned with: AI Agent R&D / Engineering Tooling (CARIAD · VCTC)" },
+      demand: {
+        zh: "围绕内部提效与业务流程自动化，使用 Python / Node.js 封装工具调用、异步服务与文档流转链路。",
+        en: "Build Python/Node.js internal productivity tools, agent workflows, async services, and automated document pipelines."
       },
-      mapping: {
-        zh: "与「experiment-report-gen」（Node.js CLI + Claude Code Skill 工具化封装）和「MISA」（FastAPI / Flask + Kafka 异步流式服务）高度契合。",
-        en: "Directly aligns with experiment-report-gen (Node.js CLI + Claude Code Skill) and MISA (FastAPI/Flask + Kafka async streaming)."
-      }
+      evidence: {
+        zh: "开源 experiment-report-gen（JSON 配置驱动 + Claude Code Skill）与 MISA 推理服务（FastAPI / Flask + Kafka 异步处理）。",
+        en: "Open-source experiment-report-gen (JSON-driven CLI + Claude Code Skill) and MISA async inference service (FastAPI/Flask + Kafka)."
+      },
+      keywords: ["Python", "Node.js", "AI Agent / Skill", "FastAPI", "Kafka"],
+      projectId: "project-exp-report"
     },
     {
-      id: "46004143",
-      title: "AI Full-Stack & Vehicle Digitalization Intern",
-      company: "VCTC",
-      category: { zh: "研发 · 本科可投", en: "R&D · Bachelor Eligible" },
-      directions: ["汽车软件研发", "AI-LLM", "整车数字化"],
-      score: 64.3,
-      url: "https://app.mokahr.com/campus-recruitment/vwa/142785#/job/e0d272a8-dd4b-4aaf-9bd7-ce77aacbad2d",
-      matchedTerms: ["AI Coding Agent", "Python", "JavaScript", "工程计算", "数据可视化", "前后端接口"],
-      responsibilities: {
-        zh: [
-          "使用 AI 编程助手（Codex / Claude Code）加速整车工程 Web 平台的设计、开发与测试。",
-          "开发能耗、空气动力学、行驶阻力等工程数据计算与可视化模块。",
-          "将模糊的整车工程需求抽象为可落地的软件功能与数据接口。"
-        ],
-        en: [
-          "Leverage AI coding agents (Codex / Claude Code) to build and iterate on web-based vehicle engineering platforms.",
-          "Implement engineering calculation and visualization modules for energy management and aerodynamics.",
-          "Translate ambiguous automotive engineering workflows into practical software tools."
-        ]
+      id: "vehicle-digitalization",
+      badge: { zh: "方向 02 · 汽车软件与科学计算", en: "Track 02 · Automotive Software" },
+      title: { zh: "整车数字化与工程计算软件", en: "Vehicle Digitalization & Engineering Apps" },
+      targetRef: { zh: "对标方向：整车数字化全栈 / 工程计算平台（VCTC）", en: "Aligned with: AI Full-Stack & Vehicle Digitalization (VCTC)" },
+      demand: {
+        zh: "将复杂的工程/物理计算需求抽象为可靠软件，结合 AI 编程助手快速交付数据处理、可视化与桌面/Web 工具。",
+        en: "Translate complex engineering calculations into reliable software tools using AI-assisted workflows and data pipelines."
       },
-      mapping: {
-        zh: "「冲压工艺仿真后处理与参数优选工具」体现了将物理/工程计算转化为软件工具的能力；「experiment-report-gen」与本作品集均采用 AI 辅助工程交付。",
-        en: "The Stamping Simulation Optimizer demonstrates turning engineering calculations into software; experiment-report-gen and this site showcase AI-assisted delivery."
-      }
+      evidence: {
+        zh: "冲压工艺仿真后处理与参数优选工具：子进程隔离原生求解器读取、SciPy KDTree 指标计算、AHP-灰关联度排序与 Excel 回写。",
+        en: "Stamping Simulation Optimizer: subprocess-isolated d3plot reader, SciPy KDTree metrics, AHP-Grey Relational ranking, and Excel reporting."
+      },
+      keywords: ["工程计算", "SciPy / Pandas", "子进程隔离", "桌面端交付", "AI Coding"],
+      projectId: "project-chongya"
     },
     {
-      id: "43012368",
-      title: "Hefei_AI Test Intern",
-      company: "CARIAD",
-      category: { zh: "测试 · 本科可投", en: "QA / Test · Bachelor Eligible" },
-      directions: ["汽车软件研发", "AI-LLM", "智能网联"],
-      score: 38.5,
-      url: "https://app.mokahr.com/campus-recruitment/vwa/142785#/job/362e095a-55b1-4bfb-bd40-4d7f5e702f6b",
-      matchedTerms: ["Python", "自动化工具", "模型评估", "数据分析", "CET-4"],
-      responsibilities: {
-        zh: [
-          "围绕智能网联与 AI 功能编写自动化测试脚本与质量评估流程。",
-          "基于 Accuracy / F1 / MAE 等多维指标分析模型与系统表现，定位异常样本。"
-        ],
-        en: [
-          "Build automated test scripts and evaluation pipelines for connected-vehicle AI features.",
-          "Analyze system and model performance across multi-metric benchmarks to isolate defects."
-        ]
+      id: "cv-eval",
+      badge: { zh: "方向 03 · 感知算法与质量评测", en: "Track 03 · Applied ML & QA" },
+      title: { zh: "深度学习落地与自动化评测", en: "Applied Deep Learning & Evaluation" },
+      targetRef: { zh: "对标方向：智能网联 AI 应用 / AI 测试与评测（CARIAD · VCTC）", en: "Aligned with: Connected-Vehicle AI / AI Test & Evaluation (CARIAD · VCTC)" },
+      demand: {
+        zh: "具备端到端模型训练、GPU 推理部署、多维指标评估与自动化质量校验能力，确保算法可观测、可复现。",
+        en: "End-to-end model training, GPU inference deployment, multi-metric benchmarking, and automated quality verification."
       },
-      mapping: {
-        zh: "「MISA」建立了涵盖 Accuracy / F1 / MAE / Corr 的评估体系；「experiment-report-gen」内置 `verify-docx.py` 自动化结构核验。",
-        en: "MISA implements an Accuracy/F1/MAE/Corr evaluation suite; experiment-report-gen includes automated verify-docx.py validation."
-      }
-    },
-    {
-      id: "46003896",
-      title: "Working Tool Development (Functional Safety)",
-      company: "VCTC",
-      category: { zh: "研发 · 本科可投", en: "R&D · Bachelor Eligible" },
-      directions: ["汽车软件研发", "智能驾驶", "效率工具"],
-      score: 35.1,
-      url: "https://app.mokahr.com/campus-recruitment/vwa/142785#/job/01b62406-4e7f-45a0-a7b1-7fe9beb0e7f7",
-      matchedTerms: ["Python", "自动化流程", "Office 文档处理", "工程文档", "AI 提效"],
-      responsibilities: {
-        zh: [
-          "为功能安全团队开发自动化工具与脚本，提升日常工程文档与数据流转准确率。",
-          "使用 Python 与开源工具整合 Office 工作流，沉淀清晰的工程文档。"
-        ],
-        en: [
-          "Develop Python and AI-assisted automation tools to improve functional safety workflow accuracy.",
-          "Streamline Office document generation and engineering data processing for cross-functional teams."
-        ]
+      evidence: {
+        zh: "Shoebill Vision（YOLOv5 + PyQt5 + CUDA 实时识别平台）与 MISA（Accuracy / F1 / MAE / Corr 多维评估体系）。",
+        en: "Shoebill Vision (YOLOv5 + PyQt5 + CUDA real-time platform) and MISA (Accuracy/F1/MAE/Corr evaluation suite)."
       },
-      mapping: {
-        zh: "「冲压仿真工具」（Excel 批量回写）、「experiment-report-gen」（Word 自动生成）与「Shoebill Vision」（PyQt5 桌面检测与记录管理）均面向真实工程与业务提效场景。",
-        en: "Directly backed by the Stamping Optimizer (Excel automation), experiment-report-gen (Word automation), and Shoebill Vision (PyQt5 desktop detection & record management)."
-      }
+      keywords: ["PyTorch", "YOLOv5", "PyQt5", "CUDA", "多维指标评测"],
+      projectId: "project-yolov5"
     }
   ],
 

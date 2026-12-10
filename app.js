@@ -3,7 +3,6 @@
   const state = {
     lang: "zh",
     theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
-    selectedRole: data.targetRoles[0].id,
     projectFilter: "all"
   };
 
@@ -70,66 +69,29 @@
     document.getElementById("rolesMeta").textContent = t().rolesMeta;
     document.getElementById("rolesFootnote").textContent = t().rolesNote;
 
-    const listEl = document.getElementById("roleList");
-    listEl.innerHTML = data.targetRoles
-      .map((r) => `
-        <button type="button" class="role-item" role="tab"
-          aria-selected="${r.id === state.selectedRole}"
-          data-role-id="${r.id}">
-          <div class="role-item-top">
-            <span class="role-company">${r.company} · #${r.id}</span>
-            <span class="role-score">${t().matchScore} ${r.score.toFixed(1)}</span>
+    document.getElementById("pillarsGrid").innerHTML = data.rolePillars
+      .map((pillar) => `
+        <article class="pillar-card">
+          <div class="pillar-badge">${pick(pillar.badge)}</div>
+          <h3 class="pillar-title">${pick(pillar.title)}</h3>
+          <p class="pillar-ref">${pick(pillar.targetRef)}</p>
+          <div class="pillar-row">
+            <div class="pillar-label">${t().demandLabel}</div>
+            <p class="pillar-text">${pick(pillar.demand)}</p>
           </div>
-          <div class="role-item-title">${r.title}</div>
-          <div class="role-item-cat">${pick(r.category)}</div>
-        </button>
+          <div class="pillar-row">
+            <div class="pillar-label">${t().evidenceLabel}</div>
+            <p class="pillar-text">${pick(pillar.evidence)}</p>
+          </div>
+          <div class="tag-row">
+            ${pillar.keywords.map((k) => `<span class="tag">${k}</span>`).join("")}
+          </div>
+          <div class="pillar-footer">
+            <a href="#${pillar.projectId}" class="pillar-link">${t().jumpProject} ${icons.arrow}</a>
+          </div>
+        </article>
       `)
       .join("");
-
-    listEl.querySelectorAll(".role-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.selectedRole = btn.dataset.roleId;
-        renderRoles();
-      });
-    });
-
-    const role = data.targetRoles.find((r) => r.id === state.selectedRole) || data.targetRoles[0];
-    document.getElementById("roleDetail").innerHTML = `
-      <div class="role-detail-head">
-        <div>
-          <h3 class="role-detail-title">${role.title}</h3>
-          <div class="role-detail-sub">
-            <span class="mono">${role.company}</span>
-            <span>·</span>
-            <span>${pick(role.category)}</span>
-            <span>·</span>
-            <span class="mono">${role.directions.join(" / ")}</span>
-          </div>
-        </div>
-        <a class="btn btn-secondary btn-sm" href="${role.url}" target="_blank" rel="noopener noreferrer">
-          ${t().openJd} ${icons.external}
-        </a>
-      </div>
-
-      <div class="role-block">
-        <div class="role-block-label">${t().matchedKeywords}</div>
-        <div class="tag-row">
-          ${role.matchedTerms.map((term) => `<span class="tag tag-accent">${term}</span>`).join("")}
-        </div>
-      </div>
-
-      <div class="role-block">
-        <div class="role-block-label">${t().jdHighlights}</div>
-        <ul class="bullet-list">
-          ${pick(role.responsibilities).map((line) => `<li>${line}</li>`).join("")}
-        </ul>
-      </div>
-
-      <div class="role-block">
-        <div class="role-block-label">${t().projectMapping}</div>
-        <div class="mapping-box">${pick(role.mapping)}</div>
-      </div>
-    `;
   }
 
   function renderProjects() {
@@ -167,7 +129,7 @@
         const imgSrc = state.theme === "dark" ? p.imageDark : p.imageLight;
         const badgeText = p.kind === "gui" ? t().visualGui : t().visualDiagram;
         return `
-          <article class="project-card">
+          <article class="project-card" id="project-${p.id}">
             <div class="project-media" tabindex="0" role="button"
               aria-label="${pick(p.title)} - ${t().zoomImage}"
               data-zoom-src="${imgSrc}" data-zoom-title="${pick(p.title)}">
