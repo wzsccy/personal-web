@@ -244,7 +244,7 @@ window.PORTFOLIO_DATA = {
         ]
       },
       stack: ["Python", "Tkinter", "NumPy", "Pandas", "SciPy (KDTree)", "OpenPyXL", "PyInstaller"],
-      repoUrl: "https://github.com/wzsccy/chongya-gongyi-zhineng-youhua",
+      repoUrl: "https://github.com/wzsccy/stamping-process-optimizer",
       imageLight: "assets/projects/chongya-gui.png",
       imageDark: "assets/projects/chongya-gui.png",
       interactiveUrl: null
@@ -274,7 +274,7 @@ window.PORTFOLIO_DATA = {
         ]
       },
       stack: ["Python", "PyTorch", "BERT", "Whisper", "OpenCV", "FastAPI", "Flask", "Kafka"],
-      repoUrl: "https://github.com/wzsccy/misa-duomotai-qinggan-fenxi",
+      repoUrl: "https://github.com/wzsccy/misa-multimodal-sentiment",
       imageLight: "assets/diagrams/misa-workflow-light.svg",
       imageDark: "assets/diagrams/misa-workflow-dark.svg",
       interactiveUrl: "assets/diagrams/misa-workflow.html"

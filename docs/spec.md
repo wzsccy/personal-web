@@ -18,9 +18,9 @@
 
 | 项目 | 界面形态 | 展示方式 | 来源 |
 | --- | --- | --- | --- |
-| 冲压工艺仿真后处理与参数优选工具 | Tkinter 桌面 GUI | 真实运行界面截图 + 灯箱放大 | `github.com/wzsccy/chongya-gongyi-zhineng-youhua` |
+| 冲压工艺仿真后处理与参数优选工具 | Tkinter 桌面 GUI | 真实运行界面截图 + 灯箱放大 | `github.com/wzsccy/stamping-process-optimizer` |
 | Shoebill Vision · YOLOv5 鲸头鹳识别平台 | PyQt5 桌面 GUI | 真实运行界面截图 + 灯箱放大 | `D:\Project\yolov5` |
-| 基于 MISA 的多模态情感分析系统 | 无前端页面（训练/API/Kafka） | Archify 生成架构/数据流图（SVG + 交互 HTML） | `github.com/wzsccy/misa-duomotai-qinggan-fenxi` |
+| 基于 MISA 的多模态情感分析系统 | 无前端页面（训练/API/Kafka） | Archify 生成架构/数据流图（SVG + 交互 HTML） | `github.com/wzsccy/misa-multimodal-sentiment` |
 | AI 辅助实验报告自动生成工具 | 无前端页面（CLI + Skill） | Archify 生成工作流图（SVG + 交互 HTML） | `github.com/wzsccy/experiment-report-gen` |
 
 ## Target Roles {#target-roles}
