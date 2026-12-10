@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
     resumeZh: "assets/resume/Miao_Shichao_Resume_ZH.pdf",
     resumeEn: "assets/resume/Miao_Shichao_Resume_EN.pdf",
     metrics: [
-      { value: "3.67 / 5.0", label: { zh: "本科 GPA", en: "B.Sc. GPA" } },
+      { value: "3.67 / 5.0", label: { zh: "本科 GPA · 前 5%", en: "B.Sc. GPA · Top 5%" } },
       { value: "4", label: { zh: "核心工程项目", en: "Core Projects" } },
       { value: "4 项", valueEn: "4", label: { zh: "省级竞赛获奖", en: "Provincial Awards" } },
       { value: "2027.06", label: { zh: "预计毕业", en: "Graduation" } }
