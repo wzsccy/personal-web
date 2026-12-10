@@ -5,6 +5,8 @@
     lang: "zh",
     theme: savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark",
     projectFilter: "all",
+    activeSkill: null,
+    projectModes: {},
     cmdIndex: 0
   };
 
@@ -15,6 +17,8 @@
     zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
     interactive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4"/><path d="M17.5 10v4"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h7"/></svg>',
     sun: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'
   };
@@ -122,6 +126,13 @@
       .join("");
   }
 
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function renderProjects() {
     document.getElementById("projectsTitle").textContent = t().projectsTitle;
 
@@ -135,26 +146,53 @@
     filterEl.innerHTML = filters
       .map((f) => `
         <button type="button" class="filter-btn"
-          aria-pressed="${f.id === state.projectFilter}"
+          aria-pressed="${f.id === state.projectFilter && !state.activeSkill}"
           data-filter="${f.id}">${f.label}</button>
       `)
       .join("");
 
     filterEl.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        state.activeSkill = null;
         state.projectFilter = btn.dataset.filter;
         renderProjects();
+        renderSkills();
       });
     });
 
-    const visible = data.projects.filter(
-      (p) => state.projectFilter === "all" || p.kind === state.projectFilter
-    );
+    const bannerEl = document.getElementById("activeSkillBanner");
+    if (state.activeSkill) {
+      bannerEl.hidden = false;
+      bannerEl.innerHTML = `
+        <span>${t().skillFilterActive}: <strong class="mono">${state.activeSkill}</strong></span>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearSkillBtn">${t().clearFilter}</button>
+      `;
+      document.getElementById("clearSkillBtn").addEventListener("click", () => {
+        state.activeSkill = null;
+        renderProjects();
+        renderSkills();
+      });
+    } else {
+      bannerEl.hidden = true;
+    }
+
+    const visible = data.projects.filter((p) => {
+      if (state.activeSkill) {
+        return (p.skillKeys || []).includes(state.activeSkill);
+      }
+      return state.projectFilter === "all" || p.kind === state.projectFilter;
+    });
 
     const listEl = document.getElementById("projectList");
     listEl.innerHTML = visible
       .map((p) => {
-        const imgSrc = state.theme === "dark" ? p.imageDark : p.imageLight;
+        const mode = state.projectModes[p.id] || "visual";
+        const imgSrc =
+          mode === "alt" && p.imageAlt
+            ? p.imageAlt
+            : state.theme === "dark"
+              ? p.imageDark
+              : p.imageLight;
         const badgeText = p.kind === "gui" ? t().visualGui : t().visualDiagram;
         const windowChrome =
           p.kind === "gui"
@@ -165,13 +203,68 @@
                </div>`
             : `<span class="media-badge">${badgeText}</span>`;
 
+        const tabsHtml = `
+          <div class="media-tabs" role="tablist">
+            <button type="button" class="media-tab" role="tab" aria-selected="${mode === "visual"}"
+              data-mode-pid="${p.id}" data-mode="visual">${p.imageAlt ? t().tabVisualResult : t().tabVisual}</button>
+            ${
+              p.imageAlt
+                ? `<button type="button" class="media-tab" role="tab" aria-selected="${mode === "alt"}"
+                    data-mode-pid="${p.id}" data-mode="alt">${t().tabVisualAlt}</button>`
+                : ""
+            }
+            ${
+              p.codePeek
+                ? `<button type="button" class="media-tab" role="tab" aria-selected="${mode === "code"}"
+                    data-mode-pid="${p.id}" data-mode="code">${t().tabCode}</button>`
+                : ""
+            }
+          </div>
+        `;
+
+        const mediaBlock =
+          mode === "code" && p.codePeek
+            ? `<div class="code-peek">
+                 <div class="code-peek-head">
+                   <span>${p.codePeek.file}</span>
+                   <span>${p.codePeek.lang}</span>
+                 </div>
+                 <pre><code>${escapeHtml(p.codePeek.snippet)}</code></pre>
+               </div>`
+            : `<div class="project-media ${p.kind === "gui" ? "is-gui" : ""}" tabindex="0" role="button"
+                 aria-label="${pick(p.title)} - ${t().zoomImage}"
+                 data-zoom-src="${imgSrc}" data-zoom-title="${pick(p.title)}">
+                 ${windowChrome}
+                 <img src="${imgSrc}" alt="${pick(p.title)}" loading="lazy" />
+               </div>`;
+
+        const deepDiveItems = p.deepDive ? pick(p.deepDive) : [];
+        const deepDiveHtml = deepDiveItems.length
+          ? `<details class="deep-dive">
+               <summary>
+                 <span>${t().deepDiveToggle}</span>
+                 ${icons.chevron}
+               </summary>
+               <div class="deep-dive-body">
+                 ${deepDiveItems
+                   .map(
+                     (qa) => `
+                       <div>
+                         <div class="qa-q">Q: ${qa.q}</div>
+                         <p class="qa-a">${qa.a}</p>
+                       </div>
+                     `
+                   )
+                   .join("")}
+               </div>
+             </details>`
+          : "";
+
         return `
           <article class="project-card" id="project-${p.id}">
-            <div class="project-media ${p.kind === "gui" ? "is-gui" : ""}" tabindex="0" role="button"
-              aria-label="${pick(p.title)} - ${t().zoomImage}"
-              data-zoom-src="${imgSrc}" data-zoom-title="${pick(p.title)}">
-              ${windowChrome}
-              <img src="${imgSrc}" alt="${pick(p.title)}" loading="lazy" />
+            <div class="project-media-col">
+              ${tabsHtml}
+              ${mediaBlock}
             </div>
             <div class="project-body">
               <div class="project-meta">
@@ -188,10 +281,14 @@
                 ${p.stack.map((s) => `<span class="tag">${s}</span>`).join("")}
               </div>
               <div class="project-actions">
-                <button type="button" class="btn btn-secondary btn-sm"
-                  data-zoom-src="${imgSrc}" data-zoom-title="${pick(p.title)}">
-                  ${icons.zoom} ${t().zoomImage}
-                </button>
+                ${
+                  mode !== "code"
+                    ? `<button type="button" class="btn btn-secondary btn-sm"
+                        data-zoom-src="${imgSrc}" data-zoom-title="${pick(p.title)}">
+                        ${icons.zoom} ${t().zoomImage}
+                      </button>`
+                    : ""
+                }
                 ${
                   p.interactiveUrl
                     ? `<button type="button" class="btn btn-secondary btn-sm"
@@ -206,11 +303,19 @@
                     : ""
                 }
               </div>
+              ${deepDiveHtml}
             </div>
           </article>
         `;
       })
       .join("");
+
+    listEl.querySelectorAll("[data-mode-pid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.projectModes[btn.dataset.modePid] = btn.dataset.mode;
+        renderProjects();
+      });
+    });
 
     listEl.querySelectorAll("[data-zoom-src]").forEach((el) => {
       const open = () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomTitle);
@@ -267,6 +372,7 @@
 
   function renderSkills() {
     document.getElementById("skillsTitle").textContent = t().skillsTitle;
+    document.getElementById("skillFilterHint").textContent = t().skillFilterHint;
     document.getElementById("eduCard").innerHTML = `
       <span class="edu-period">${t().eduPeriod}</span>
       <h3 class="edu-school">${t().eduSchool}</h3>
@@ -274,16 +380,36 @@
       <p class="edu-courses">${t().eduCourses}</p>
     `;
 
+    const allSkillKeys = new Set(data.projects.flatMap((p) => p.skillKeys || []));
+
     document.getElementById("skillGroups").innerHTML = data.skillGroups
       .map((g) => `
         <div class="skill-group">
           <h3 class="skill-group-title">${pick(g.title)}</h3>
           <div class="tag-row">
-            ${g.items.map((item) => `<span class="tag">${item}</span>`).join("")}
+            ${g.items
+              .map((item) =>
+                allSkillKeys.has(item)
+                  ? `<button type="button" class="skill-tag-btn" aria-pressed="${state.activeSkill === item}" data-skill-key="${item}">${item}</button>`
+                  : `<span class="tag">${item}</span>`
+              )
+              .join("")}
           </div>
         </div>
       `)
       .join("");
+
+    document.querySelectorAll("[data-skill-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.skillKey;
+        state.activeSkill = state.activeSkill === key ? null : key;
+        renderProjects();
+        renderSkills();
+        if (state.activeSkill) {
+          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
   }
 
   function renderContact() {
@@ -296,12 +422,14 @@
       </div>
       <div class="contact-actions">
         <button type="button" class="btn btn-primary" id="copyEmailBtn">${icons.copy} ${t().copyEmail}</button>
+        <button type="button" class="btn btn-secondary" id="openQrBtn">${icons.qr} ${t().qrButton}</button>
         <button type="button" class="btn btn-secondary" data-resume-preview="zh">${icons.file} ${t().downloadZh}</button>
         <button type="button" class="btn btn-secondary" data-resume-preview="en">${icons.file} ${t().downloadEn}</button>
       </div>
     `;
 
     document.getElementById("copyEmailBtn").addEventListener("click", copyEmail);
+    document.getElementById("openQrBtn").addEventListener("click", openQrModal);
     document.getElementById("contactBar").querySelectorAll("[data-resume-preview]").forEach((btn) => {
       btn.addEventListener("click", () => openResumePreview(btn.dataset.resumePreview));
     });
@@ -391,6 +519,27 @@
     if (e.target === embedModal) closeEmbedModal();
   });
 
+  // Mobile QR Code Modal
+  const qrModal = document.getElementById("qrModal");
+  const qrClose = document.getElementById("qrClose");
+
+  function openQrModal() {
+    document.getElementById("qrTitle").textContent = t().qrTitle;
+    document.getElementById("qrSub").textContent = t().qrSub;
+    qrClose.textContent = t().close;
+    qrModal.hidden = false;
+    qrClose.focus();
+  }
+
+  function closeQrModal() {
+    qrModal.hidden = true;
+  }
+
+  qrClose.addEventListener("click", closeQrModal);
+  qrModal.addEventListener("click", (e) => {
+    if (e.target === qrModal) closeQrModal();
+  });
+
   // Command Palette (Ctrl+K)
   const cmdModal = document.getElementById("cmdModal");
   const cmdInput = document.getElementById("cmdInput");
@@ -439,6 +588,11 @@
         label: isZh ? `复制邮箱 (${data.profile.email})` : `Copy Email (${data.profile.email})`,
         hint: "Email",
         run: () => copyEmail()
+      },
+      {
+        label: isZh ? "手机扫码浏览（二维码）" : "Show Mobile QR Code",
+        hint: "QR",
+        run: () => openQrModal()
       },
       {
         label: "GitHub (@wzsccy)",
@@ -532,6 +686,7 @@
       if (!cmdModal.hidden) closeCmdModal();
       if (!lightbox.hidden) closeLightbox();
       if (!embedModal.hidden) closeEmbedModal();
+      if (!qrModal.hidden) closeQrModal();
     }
   });
 

@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>苗世超 · 个人求职作品集 | Automotive Software &amp; AI Engineering</title>
   <meta name="description" content="苗世超个人求职作品集：智能网联、汽车软件研发、AI 工程应用。包含真实桌面 GUI 截图、Archify 交互流程图、能力对标与获奖证书。" />
-  <link rel="stylesheet" href="styles.css?v=20261210-5" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wzsccy.github.io/personal-web/" />
+  <meta property="og:title" content="苗世超 · 个人求职作品集 | Automotive Software &amp; AI Engineering" />
+  <meta property="og:description" content="合肥大学数据科学与大数据技术（GPA 3.67/5.0 · 前 5%），展示 4 个真实工程项目（桌面 GUI 实景与 Archify 交互流程图）及 4 项省级竞赛证书。" />
+  <meta property="og:image" content="https://wzsccy.github.io/personal-web/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.css?v=20261210-6" />
 </head>
 <body>
   <header class="topbar">
@@ -89,6 +96,7 @@
           <h2 class="section-title" id="projectsTitle">项目作品</h2>
           <div class="filter-bar" id="projectFilters"></div>
         </div>
+        <div class="active-skill-banner" id="activeSkillBanner" hidden></div>
         <div class="project-list" id="projectList"></div>
       </div>
     </section>
@@ -109,6 +117,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="skillsTitle">专业技能与教育背景</h2>
+          <span class="section-meta" id="skillFilterHint"></span>
         </div>
         <div class="skills-layout">
           <div class="edu-card" id="eduCard"></div>
@@ -184,7 +193,24 @@
     </div>
   </div>
 
-  <script src="data/portfolio.js?v=20261210-5"></script>
-  <script src="app.js?v=20261210-5"></script>
+  <!-- Mobile QR Code Modal -->
+  <div class="lightbox" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="qr-panel">
+      <div class="lightbox-head">
+        <span class="lightbox-title" id="qrTitle">手机扫码访问个人作品集</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="qrClose">关闭</button>
+      </div>
+      <div class="qr-body">
+        <div class="qr-frame">
+          <img src="assets/qr-site.svg" alt="个人网站二维码" width="220" height="220" />
+        </div>
+        <div class="qr-url mono">wzsccy.github.io/personal-web</div>
+        <p class="qr-sub" id="qrSub"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/portfolio.js?v=20261210-6"></script>
+  <script src="app.js?v=20261210-6"></script>
 </body>
 </html>

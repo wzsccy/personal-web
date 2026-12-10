@@ -89,7 +89,18 @@ window.PORTFOLIO_DATA = {
       previewEnTitle: "English Resume Preview · Miao Shichao",
       cmdPlaceholder: "搜索项目、切换主题/语言或打开简历…",
       cmdEmpty: "没有匹配的快捷操作",
-      cmdButton: "快捷命令"
+      cmdButton: "快捷命令",
+      tabVisual: "视觉演示",
+      tabVisualAlt: "初始工作台",
+      tabVisualResult: "实时识别结果",
+      tabCode: "核心代码",
+      deepDiveToggle: "架构权衡与面试深挖",
+      skillFilterHint: "点击任意技能标签，即可筛选对应项目",
+      skillFilterActive: "当前按技能筛选",
+      clearFilter: "清除筛选",
+      qrButton: "手机扫码浏览",
+      qrTitle: "手机扫码访问个人作品集",
+      qrSub: "使用微信或手机相机扫描，随时收藏或转发给面试官"
     },
     en: {
       viewProjects: "Explore Projects",
@@ -130,7 +141,18 @@ window.PORTFOLIO_DATA = {
       previewEnTitle: "English Resume Preview · Miao Shichao",
       cmdPlaceholder: "Jump to project, toggle theme/lang, or open resume...",
       cmdEmpty: "No matching commands",
-      cmdButton: "Commands"
+      cmdButton: "Commands",
+      tabVisual: "Visual Demo",
+      tabVisualAlt: "Initial UI",
+      tabVisualResult: "Live Detection",
+      tabCode: "Code Peek",
+      deepDiveToggle: "Architecture Trade-offs & Interview Q&A",
+      skillFilterHint: "Click any skill tag to filter matching projects",
+      skillFilterActive: "Filtered by skill",
+      clearFilter: "Clear filter",
+      qrButton: "Mobile QR Code",
+      qrTitle: "Scan to Open on Mobile",
+      qrSub: "Scan with phone camera or WeChat to bookmark or share with interviewers"
     }
   },
 
@@ -213,10 +235,55 @@ window.PORTFOLIO_DATA = {
         ]
       },
       stack: ["Python", "Tkinter", "NumPy", "Pandas", "SciPy (KDTree)", "OpenPyXL", "PyInstaller"],
+      skillKeys: ["Python", "Tkinter", "NumPy", "Pandas", "SciPy (KDTree)", "多进程 / 多线程"],
       repoUrl: "https://github.com/wzsccy/stamping-process-optimizer",
       imageLight: "assets/projects/chongya-gui.png",
       imageDark: "assets/projects/chongya-gui.png",
-      interactiveUrl: null
+      interactiveUrl: null,
+      codePeek: {
+        file: "pipeline_main.py · 壳单元主/次应变分离",
+        lang: "python",
+        snippet: `def split_shell_inplane_principal_strain(p1, p2, p3, thickness):
+    principal = np.column_stack((p1, p2, p3)).astype(np.float32)
+    thickness = np.asarray(thickness, dtype=np.float32)
+    thickness_strain = np.asarray(p3, dtype=np.float32).copy()
+    valid = thickness > 0
+    thickness_strain[valid] = np.log(thickness[valid] / INITIAL_THICKNESS)
+    thickness_idx = np.abs(principal - thickness_strain[:, None]).argmin(axis=1)
+
+    inplane_major = np.empty(len(principal), dtype=np.float32)
+    inplane_minor = np.empty(len(principal), dtype=np.float32)
+    for idx in range(3):
+        rows = thickness_idx == idx
+        if not rows.any():
+            continue
+        inplane = np.delete(principal[rows], idx, axis=1)
+        inplane_major[rows] = inplane.max(axis=1)
+        inplane_minor[rows] = inplane.min(axis=1)
+    return inplane_major, inplane_minor`
+      },
+      deepDive: {
+        zh: [
+          {
+            q: "为什么采用子进程隔离原生 lsreader，而不是用线程 + try/except？",
+            a: "原生 C/C++ 读取库在遇到损坏或分卷缺失的 d3plot 文件时可能触发底层段错误（segfault），Python 线程无法捕获进程级崩溃；通过子进程隔离，单个方案失败后可安全跳过并记录日志，确保批量任务与桌面界面不中断。"
+          },
+          {
+            q: "为什么将材料曲线与 AHP 权重抽离到本地 JSON 配置？",
+            a: "将工程敏感参数与程序逻辑完全解耦，既保护真实材料数据与评价权重不进入代码仓库，又让工具无需重打包即可适配不同板料与工艺试验。"
+          }
+        ],
+        en: [
+          {
+            q: "Why isolate native lsreader in a subprocess instead of catching exceptions in threads?",
+            a: "Native C/C++ parsers can trigger segfaults on truncated d3plot volumes that Python try/except cannot catch. Subprocess isolation allows failed cases to skip safely without crashing the GUI."
+          },
+          {
+            q: "Why decouple forming-limit curves and AHP matrices into local JSON?",
+            a: "Separating material parameters from code keeps proprietary engineering data out of Git while allowing teams to swap materials without rebuilding the desktop executable."
+          }
+        ]
+      }
     },
     {
       id: "misa",
@@ -243,10 +310,52 @@ window.PORTFOLIO_DATA = {
         ]
       },
       stack: ["Python", "PyTorch", "BERT", "Whisper", "OpenCV", "FastAPI", "Flask", "Kafka"],
+      skillKeys: ["Python", "PyTorch", "BERT / Transformer", "MISA 多模态融合", "OpenCV", "Whisper", "FastAPI / Flask", "Kafka", "SQL"],
       repoUrl: "https://github.com/wzsccy/misa-multimodal-sentiment",
       imageLight: "assets/diagrams/misa-workflow-light.svg",
       imageDark: "assets/diagrams/misa-workflow-dark.svg",
-      interactiveUrl: "assets/diagrams/misa-workflow.html"
+      interactiveUrl: "assets/diagrams/misa-workflow.html",
+      codePeek: {
+        file: "src/solver.py · 四项损失联合优化",
+        lang: "python",
+        snippet: `y_tilde = self.model(t, v, a, l, bert_sent, bert_sent_type, bert_sent_mask)
+
+cls_loss = criterion(y_tilde, y)
+diff_loss = self.get_diff_loss()       # 模态不变与专属表征正交约束
+domain_loss = self.get_domain_loss()   # 共享子空间分布对齐
+recon_loss = self.get_recon_loss()     # 防止表征坍塌的重构损失
+cmd_loss = self.get_cmd_loss()
+
+similarity_loss = cmd_loss if self.train_config.use_cmd_sim else domain_loss
+loss = (cls_loss
+        + self.train_config.diff_weight * diff_loss
+        + self.train_config.sim_weight * similarity_loss
+        + self.train_config.recon_weight * recon_loss)
+loss.backward()
+torch.nn.utils.clip_grad_value_(params, self.train_config.clip)`
+      },
+      deepDive: {
+        zh: [
+          {
+            q: "MISA 的四项损失函数各自解决什么问题？",
+            a: "Task 损失负责情感分类/回归主目标；Similarity（CMD/Domain）拉近三模态在共享子空间的分布差距；Diff 正交约束防止共享特征与私有特征冗余；Recon 重构损失保证投影过程不丢失原始语义信息。"
+          },
+          {
+            q: "为什么在复现训练之外扩展 FastAPI / Flask + Kafka 链路？",
+            a: "将离线的视频特征提取（OpenCV + Whisper）与模型推理拆分为可异步消费的服务链路，解决长视频同步请求超时问题，同时将预测结果结构化落库以便回溯。"
+          }
+        ],
+        en: [
+          {
+            q: "What role does each of the 4 MISA losses play?",
+            a: "Task loss drives sentiment prediction; Similarity (CMD/Domain) aligns shared representations across modalities; Diff enforces orthogonality between invariant and private spaces; Recon preserves original information."
+          },
+          {
+            q: "Why add FastAPI/Flask + Kafka on top of the research codebase?",
+            a: "Decoupling heavy audio/video feature extraction (OpenCV + Whisper) into async message queues prevents request timeouts and enables persistent result storage."
+          }
+        ]
+      }
     },
     {
       id: "exp-report",
@@ -273,10 +382,55 @@ window.PORTFOLIO_DATA = {
         ]
       },
       stack: ["Node.js", "JavaScript", "docx", "Python", "JSON Config", "Claude Code Skill"],
+      skillKeys: ["JavaScript (Node.js)", "Python", "Linux / Git / GitHub", "Codex / Claude Code"],
       repoUrl: "https://github.com/wzsccy/experiment-report-gen",
       imageLight: "assets/diagrams/exp-report-workflow-light.svg",
       imageDark: "assets/diagrams/exp-report-workflow-dark.svg",
-      interactiveUrl: "assets/diagrams/exp-report-workflow.html"
+      interactiveUrl: "assets/diagrams/exp-report-workflow.html",
+      codePeek: {
+        file: "templates/config-generic-example.json · 配置驱动文档结构",
+        lang: "json",
+        snippet: `{
+  "mode": "generic",
+  "title": "机器学习课程期末报告",
+  "output_path": "期末报告.docx",
+  "cover": {
+    "title": "课 程 报 告",
+    "fields": [
+      { "label": "专    业", "value": "数据科学与大数据技术" }
+    ]
+  },
+  "body_sections": [
+    {
+      "title": "二、理论基础",
+      "key": "theory",
+      "tables": [{ "caption": "表 1 算法对比", "headers": ["算法", "优点"] }]
+    }
+  ]
+}`
+      },
+      deepDive: {
+        zh: [
+          {
+            q: "为什么采用 Node.js + Python 混合方案，而不是纯单语言？",
+            a: "Node.js 的 `docx` 库声明式构建正文、表格与图注非常干净；而复用学校已有 `.docx` 封面模板与 XML 结构校验用 Python 脚本处理更稳妥，职责拆分清晰。"
+          },
+          {
+            q: "内置 SKILL.md 带来什么工程价值？",
+            a: "把 CLI 参数约束与 JSON Schema 写成标准 Skill 规范，AI Coding Agent（如 Claude Code / Codex）只需读取训练产出的 `results.json` 即可自动组装配置并生成带校验的 Word 报告。"
+          }
+        ],
+        en: [
+          {
+            q: "Why combine Node.js and Python instead of a single language?",
+            a: "Node.js `docx` excels at declarative document generation, while Python handles merging existing Word cover templates and post-generation XML verification cleanly."
+          },
+          {
+            q: "What value does bundling SKILL.md add?",
+            a: "Documenting the JSON schema and CLI contract as an agent skill lets Claude Code / Codex turn raw training `results.json` into verified Word reports automatically."
+          }
+        ]
+      }
     },
     {
       id: "yolov5",
@@ -305,10 +459,54 @@ window.PORTFOLIO_DATA = {
         ]
       },
       stack: ["Python", "PyTorch", "YOLOv5", "PyQt5", "OpenCV", "CUDA"],
+      skillKeys: ["Python", "PyTorch", "OpenCV", "多进程 / 多线程", "Scikit-learn"],
       repoUrl: null,
-      imageLight: "assets/projects/yolov5-gui.png",
-      imageDark: "assets/projects/yolov5-gui.png",
-      interactiveUrl: null
+      imageLight: "assets/projects/yolov5-gui-result.png",
+      imageDark: "assets/projects/yolov5-gui-result.png",
+      imageAlt: "assets/projects/yolov5-gui.png",
+      interactiveUrl: null,
+      codePeek: {
+        file: "window.py · CUDA 推理与状态反馈闭环",
+        lang: "python",
+        snippet: `t_start = _time.time()
+try:
+    stats = self._run_detect(self.img2predict, is_video=False)
+    elapsed_ms = (_time.time() - t_start) * 1000
+    self.status_pulse.set_state("done")
+    self.status_infer.setText(f"{elapsed_ms:.0f}ms")
+
+    if stats:
+        total, avg_conf = stats["total"], stats["avg_conf"]
+        self.page_img.summary.update_result(total, avg_conf, elapsed_ms, self.device)
+        disturbance = self.page_img.disturb_combo.currentText()
+        suggestion = self.generate_review_suggestion(total, avg_conf, disturbance)
+        self.page_img.review_suggestion.update_suggestion(suggestion)
+        self.page_hist.add_record(self._make_record(...))
+finally:
+    self.page_img.detect_btn.setEnabled(True)`
+      },
+      deepDive: {
+        zh: [
+          {
+            q: "除了跑通 YOLOv5 推理，桌面端做了哪些工程化设计？",
+            a: "针对野生鸟类监测场景设计了完整闭环：CUDA GPU 加速推理、单图/视频/摄像头多输入源切换、置信度分层与干扰风险复核建议、以及带缩略图的历史识别记录持久化。"
+          },
+          {
+            q: "小样本鸟类数据集如何缓解过拟合？",
+            a: "编写了独立的数据爬取与离线增强脚本（`data_augmentation.py`），结合 YOLOv5 的 Mosaic、HSV 扰动与早停策略，并在验证集上持续监控 Precision / Recall / mAP 曲线。"
+          }
+        ],
+        en: [
+          {
+            q: "What engineering work went beyond standard YOLOv5 inference?",
+            a: "Built a full desktop workflow: CUDA acceleration, image/video/webcam modes, confidence-tiered disturbance review suggestions, and thumbnail-indexed detection history."
+          },
+          {
+            q: "How did you handle limited wildlife training samples?",
+            a: "Built custom collection and augmentation scripts (`data_augmentation.py`) combined with YOLOv5 Mosaic/HSV augmentation and early stopping."
+          }
+        ]
+      }
     }
   ],
 
