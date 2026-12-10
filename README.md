@@ -1,28 +1,81 @@
-# 苗世超 · 个人求职作品集网站
+# Personal Portfolio Website
 
-可直接部署到 GitHub Pages 的纯静态求职作品集网站，遵循 [MIGDAL-BABEL/babel-context](https://github.com/MIGDAL-BABEL/babel-context) 协作与验收规范。
+一个零构建、纯静态的个人作品集与技术展示站点，基于原生 HTML5、CSS3 与 JavaScript 构建，采用数据与视图分离架构，可直接托管于 GitHub Pages。
 
-## 核心内容
+- **在线预览**：https://wzsccy.github.io/personal-web/
 
-- **目标岗位匹配**：基于 [TurnX-alt/vw-jd-query](https://github.com/TurnX-alt/vw-jd-query) 缓存池（VCTC / CARIAD 合肥 63 条实习岗），展示本科可投研发/测试岗位的真实匹配得分与项目对标。
-- **项目作品（4 项）**：
-  - 有桌面界面：`stamping-process-optimizer`（Tkinter）与 `Shoebill Vision / YOLOv5`（PyQt5）展示真实运行界面截图。
-  - 无前端界面：`misa-multimodal-sentiment`、`experiment-report-gen` 采用 `archify` 技能生成并校验通过的浅/深双主题流程图（SVG 预览 + 交互式 HTML 视图）。
-- **竞赛荣誉与证书**：4 项省级获奖证书原件（数学建模证书已旋正，蓝桥杯证书身份证号已脱敏）。
-- **双语与主题**：支持中英双语切换、浅色/深色模式切换与中英文 PDF 简历直接下载。
+---
+
+## 核心特性
+
+### 视觉与主题系统
+- **深浅双主题切换**：默认深色高对比工程视觉，支持一键切换浅色模式并通过 `localStorage` 持久化偏好；页面配色、交互画布与内嵌 SVG 流程图随主题自动同步。
+- **中英双语切换**：顶部导航栏一键切换简体中文与英文界面，所有导航、区块标题、项目说明、核心设计决策与弹窗文案均完整覆盖。
+- **响应式排版与无障碍支持**：基于 4px 基准间距与中性灰阶设计令牌，适配桌面端、平板端与移动端；完整支持键盘焦点环、语义化 ARIA 属性与 `prefers-reduced-motion` 减弱动效偏好。
+
+### 交互与内容模块
+- **交互式首屏画布与名片区**：采用 Canvas 绘制轻量级节点拓扑与网格背景，随指针移动实时产生近邻连线反馈；右侧集成头像名片与核心指标卡片，支持入场计数过渡。
+- **方向与能力对标区**：以三栏平铺卡片呈现核心技术方向、业务诉求、个人交付实证与对应项目直达锚点，帮助访客快速定位重点。
+- **多模态项目展台**：
+  - **桌面端界面展示**：内置极简桌面窗口顶栏与运行状态标识，支持点击灯箱高清放大以及多状态实景视图切换。
+  - **交互式流程图**：静态双主题 SVG 预览结合页内嵌入式交互画布弹窗，无需跳出页面即可缩放与浏览流程节点。
+  - **核心代码一瞥（Code Peek）**：每个项目卡片顶部均可在「视觉演示」与「核心代码」之间一键切换。
+  - **核心设计决策**：默认折叠的手风琴面板，用于按需展开项目背后的架构权衡与工程实现思路。
+- **双向技能联动筛选**：底部技能矩阵与项目卡片技术标签保持 1:1 一致，带项目计数徽章；点击任意关联技能标签即可自动筛选并高亮对应项目。
+- **荣誉证书画廊**：四列响应式卡片网格，点击任意证书即可在灯箱中查看高清大图，支持 `Escape` 键与遮罩关闭。
+- **快捷命令面板（`Ctrl + K` / `⌘ + K`）**：支持模糊搜索快速跳转任意项目、切换深浅主题/语言、打开文档预览或唤起移动端二维码。
+- **页内简历预览与扫码分享**：内置页内 PDF 预览弹窗（含直接下载与新标签页打开），联系区提供移动端扫码访问二维码，并配置专属 SVG Favicon 与 Open Graph 社交分享预览卡片。
+
+---
+
+## 目录结构
+
+```text
+.
+├── index.html               # 页面主入口与语义化结构、模态框容器、OG 元信息
+├── styles.css               # 设计令牌、深浅主题样式、响应式栅格与组件样式
+├── app.js                   # 交互逻辑（画布动效、筛选联动、双语/主题、命令面板、弹窗）
+├── data/
+│   └── portfolio.js         # 集中式双语站点配置与内容数据
+├── assets/
+│   ├── avatar.jpg           # 站点展示头像
+│   ├── favicon.svg          # 浏览器标签页矢量图标
+│   ├── og-card.png          # 1200×630 社交分享预览封面图
+│   ├── qr-site.svg          # 移动端访问矢量二维码
+│   ├── projects/            # 项目运行界面截图
+│   ├── diagrams/            # 双主题 SVG 流程图与交互式 HTML 视图
+│   ├── awards/              # 竞赛与荣誉证书图片
+│   └── resume/              # 中英文 PDF 文档资源
+└── .nojekyll                # 禁用 Jekyll 处理，确保静态资源原样发布
+```
+
+---
+
+## 本地预览
+
+站点无需安装任何前端依赖或打包工具，在项目根目录启动任意静态文件服务即可浏览：
+
+```bash
+# 方式一：使用 Python 内置静态服务
+python -m http.server 8000
+
+# 方式二：使用 Node.js serve
+npx serve .
+```
+
+启动后在浏览器访问 `http://127.0.0.1:8000/` 即可。
+
+---
+
+## 内容定制
+
+- **修改文字、项目与技能数据**：编辑 `data/portfolio.js`，保持中英文结构与项目标签名称一致即可自动生效。
+- **替换视觉资源**：替换 `assets/` 对应目录下的图片、SVG 或 PDF 文件；更新静态资源后可同步递增 `index.html` 中引入路径的查询版本号（如 `?v=...`）以刷新浏览器缓存。
+
+---
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库（例如 `wzsccy.github.io` 或 `portfolio`）。
-2. 在本目录执行：
-
-```powershell
-git init
-git add index.html styles.css app.js data assets .nojekyll AGENTS.md CONTEXT.md docs README.md
-git commit -m "feat: initial personal portfolio site"
-git branch -M main
-git remote add origin https://github.com/wzsccy/wzsccy.github.io.git
-git push -u origin main
-```
-
-3. 在仓库的 **Settings → Pages** 中将 Source 设为 **Deploy from a branch**，选择 `main` 分支根目录 `/` 保存即可上线。
+1. 将仓库推送至 GitHub 的 `main` 分支。
+2. 打开仓库 **Settings → Pages**。
+3. 在 **Build and deployment** 中选择 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)` 并保存，等待构建完成即可通过 GitHub Pages 访问。
