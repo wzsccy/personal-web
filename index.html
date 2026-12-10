@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>苗世超 · 个人求职作品集 | Automotive Software &amp; AI Engineering</title>
-  <meta name="description" content="苗世超个人求职作品集：智能网联、汽车软件研发、AI 工程应用。包含真实桌面 GUI 截图、Archify 流程图、vw-jd-query 岗位匹配与获奖证书。" />
-  <link rel="stylesheet" href="styles.css?v=20261210-3" />
+  <meta name="description" content="苗世超个人求职作品集：智能网联、汽车软件研发、AI 工程应用。包含真实桌面 GUI 截图、Archify 交互流程图、能力对标与获奖证书。" />
+  <link rel="stylesheet" href="styles.css?v=20261210-5" />
 </head>
 <body>
   <header class="topbar">
@@ -16,6 +16,14 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航"></nav>
       <div class="topbar-actions">
+        <button type="button" class="icon-btn cmd-trigger" id="cmdOpenBtn" aria-label="打开快捷命令面板">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="cmd-trigger-label" id="cmdBtnLabel">快捷命令</span>
+          <kbd class="kbd">Ctrl K</kbd>
+        </button>
         <button type="button" class="icon-btn" id="langToggle" aria-label="切换语言">EN</button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切换浅色或深色主题">
           <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -26,10 +34,11 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
           </svg>
-          <span class="mono">wzsccy</span>
+          <span class="mono github-label">wzsccy</span>
         </a>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -38,21 +47,31 @@
       <canvas id="gridCanvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div>
-          <div class="hero-eyebrow">
+          <div class="hero-terminal mono">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="heroLocation">安徽 · 合肥</span>
+            <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+            <span id="heroTerminal">ready · hefei · automotive-software / ai-engineering</span>
           </div>
           <h1 class="hero-title" id="heroName">苗世超</h1>
           <p class="hero-role" id="heroRole"></p>
           <p class="hero-tagline" id="heroTagline"></p>
           <div class="hero-actions" id="heroActions"></div>
         </div>
-        <div class="hero-metrics" id="heroMetrics"></div>
+        <aside class="profile-card" aria-label="候选人名片">
+          <div class="profile-card-head">
+            <img class="profile-avatar" id="heroAvatar" src="assets/avatar.jpg" alt="苗世超头像" width="60" height="60" />
+            <div class="profile-meta">
+              <div class="profile-name" id="cardName">苗世超</div>
+              <div class="profile-sub" id="cardSub"></div>
+            </div>
+          </div>
+          <div class="hero-metrics" id="heroMetrics"></div>
+        </aside>
       </div>
     </section>
 
     <!-- Target Focus & Role Readiness -->
-    <section class="section" id="roles">
+    <section class="section reveal" id="roles">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="rolesTitle">求职方向与能力对标</h2>
@@ -64,7 +83,7 @@
     </section>
 
     <!-- Projects -->
-    <section class="section" id="projects">
+    <section class="section reveal" id="projects">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="projectsTitle">项目作品</h2>
@@ -75,7 +94,7 @@
     </section>
 
     <!-- Awards -->
-    <section class="section" id="awards">
+    <section class="section reveal" id="awards">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="awardsTitle">竞赛荣誉与证书</h2>
@@ -86,7 +105,7 @@
     </section>
 
     <!-- Skills & Education -->
-    <section class="section" id="skills">
+    <section class="section reveal" id="skills">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="skillsTitle">专业技能与教育背景</h2>
@@ -99,7 +118,7 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section reveal" id="contact">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="contactTitle">联系与简历获取</h2>
@@ -120,7 +139,7 @@
     </div>
   </footer>
 
-  <!-- Lightbox -->
+  <!-- Image Lightbox -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-panel">
       <div class="lightbox-head">
@@ -133,7 +152,39 @@
     </div>
   </div>
 
-  <script src="data/portfolio.js?v=20261210-4"></script>
-  <script src="app.js?v=20261210-3"></script>
+  <!-- Interactive Embed Modal (Archify Diagrams & In-Page PDF Resume Preview) -->
+  <div class="lightbox" id="embedModal" hidden role="dialog" aria-modal="true" aria-labelledby="embedTitle">
+    <div class="lightbox-panel embed-panel">
+      <div class="lightbox-head">
+        <span class="lightbox-title" id="embedTitle"></span>
+        <div class="modal-head-actions">
+          <a class="btn btn-secondary btn-sm" id="embedDownload" href="" download hidden>下载 PDF</a>
+          <a class="btn btn-secondary btn-sm" id="embedNewTab" href="" target="_blank" rel="noopener noreferrer">新标签页打开</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="embedClose">关闭</button>
+        </div>
+      </div>
+      <div class="embed-body">
+        <iframe id="embedFrame" title="Embedded Viewer" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="lightbox cmd-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="快捷命令面板">
+    <div class="cmd-panel">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="cmdInput" class="cmd-input" autocomplete="off" spellcheck="false" placeholder="搜索项目、切换主题/语言或打开简历…" />
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+    </div>
+  </div>
+
+  <script src="data/portfolio.js?v=20261210-5"></script>
+  <script src="app.js?v=20261210-5"></script>
 </body>
 </html>

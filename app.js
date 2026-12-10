@@ -1,21 +1,19 @@
 (function () {
   const data = window.PORTFOLIO_DATA;
+  const savedTheme = localStorage.getItem("portfolio-theme");
   const state = {
     lang: "zh",
-    theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
-    projectFilter: "all"
+    theme: savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark",
+    projectFilter: "all",
+    cmdIndex: 0
   };
-
-  const savedTheme = localStorage.getItem("portfolio-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    state.theme = savedTheme;
-  }
 
   const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
-    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+    file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
     zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
+    interactive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4"/><path d="M17.5 10v4"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
     sun: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'
@@ -35,33 +33,63 @@
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.getElementById("brandName").textContent = pick(data.profile.name);
     document.getElementById("langToggle").textContent = state.lang === "zh" ? "EN" : "中文";
+    document.getElementById("cmdBtnLabel").textContent = t().cmdButton;
+    document.getElementById("cmdInput").placeholder = t().cmdPlaceholder;
     const navEl = document.getElementById("navLinks");
     navEl.innerHTML = data.nav[state.lang]
-      .map((item) => `<a href="#${item.id}">${item.label}</a>`)
+      .map((item) => `<a href="#${item.id}" data-nav-id="${item.id}">${item.label}</a>`)
       .join("");
   }
 
+  let hasAnimatedMetrics = false;
+
   function renderHero() {
     const p = data.profile;
-    document.getElementById("heroLocation").textContent = pick(p.location);
+    document.getElementById("heroTerminal").textContent = pick(p.terminalLine);
     document.getElementById("heroName").textContent = pick(p.name);
     document.getElementById("heroRole").textContent = pick(p.role);
     document.getElementById("heroTagline").textContent = pick(p.tagline);
+    document.getElementById("cardName").textContent = pick(p.name);
+    document.getElementById("cardSub").textContent = pick(p.cardSub);
+    document.getElementById("heroAvatar").src = p.avatar;
 
     document.getElementById("heroActions").innerHTML = `
       <a href="#projects" class="btn btn-primary">${t().viewProjects} ${icons.arrow}</a>
-      <a href="${p.resumeZh}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">${icons.download} ${t().downloadZh}</a>
-      <a href="${p.resumeEn}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${t().downloadEn}</a>
+      <button type="button" class="btn btn-secondary" data-resume-preview="zh">${icons.file} ${t().downloadZh}</button>
+      <button type="button" class="btn btn-ghost" data-resume-preview="en">${t().downloadEn}</button>
     `;
 
+    document.getElementById("heroActions").querySelectorAll("[data-resume-preview]").forEach((btn) => {
+      btn.addEventListener("click", () => openResumePreview(btn.dataset.resumePreview));
+    });
+
     document.getElementById("heroMetrics").innerHTML = p.metrics
-      .map((m) => `
+      .map((m, idx) => `
         <div class="metric-card">
-          <div class="metric-value">${state.lang === "en" && m.valueEn ? m.valueEn : m.value}</div>
+          <div class="metric-value" data-metric-idx="${idx}">${state.lang === "en" && m.valueEn ? m.valueEn : m.value}</div>
           <div class="metric-label">${pick(m.label)}</div>
         </div>
       `)
       .join("");
+
+    if (!hasAnimatedMetrics && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hasAnimatedMetrics = true;
+      animateHeroMetrics();
+    }
+  }
+
+  function animateHeroMetrics() {
+    const gpaEl = document.querySelector('[data-metric-idx="0"]');
+    if (!gpaEl) return;
+    const start = performance.now();
+    const duration = 550;
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      gpaEl.textContent = `${(3.67 * eased).toFixed(2)} / 5.0`;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   function renderRoles() {
@@ -128,12 +156,21 @@
       .map((p) => {
         const imgSrc = state.theme === "dark" ? p.imageDark : p.imageLight;
         const badgeText = p.kind === "gui" ? t().visualGui : t().visualDiagram;
+        const windowChrome =
+          p.kind === "gui"
+            ? `<div class="window-chrome">
+                 <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                 <span class="window-title">${p.windowTitle || ""}</span>
+                 <span class="window-runtime">${p.runtimeTag || ""}</span>
+               </div>`
+            : `<span class="media-badge">${badgeText}</span>`;
+
         return `
           <article class="project-card" id="project-${p.id}">
-            <div class="project-media" tabindex="0" role="button"
+            <div class="project-media ${p.kind === "gui" ? "is-gui" : ""}" tabindex="0" role="button"
               aria-label="${pick(p.title)} - ${t().zoomImage}"
               data-zoom-src="${imgSrc}" data-zoom-title="${pick(p.title)}">
-              <span class="media-badge">${badgeText}</span>
+              ${windowChrome}
               <img src="${imgSrc}" alt="${pick(p.title)}" loading="lazy" />
             </div>
             <div class="project-body">
@@ -157,7 +194,10 @@
                 </button>
                 ${
                   p.interactiveUrl
-                    ? `<a class="btn btn-secondary btn-sm" href="${p.interactiveUrl}" target="_blank" rel="noopener noreferrer">${t().openInteractive} ${icons.external}</a>`
+                    ? `<button type="button" class="btn btn-secondary btn-sm"
+                        data-embed-url="${p.interactiveUrl}" data-embed-title="${pick(p.title)}">
+                        ${icons.interactive} ${t().openInteractive}
+                      </button>`
                     : ""
                 }
                 ${
@@ -183,6 +223,16 @@
           }
         });
       }
+    });
+
+    listEl.querySelectorAll("[data-embed-url]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openEmbedModal({
+          url: btn.dataset.embedUrl,
+          title: btn.dataset.embedTitle,
+          downloadable: false
+        });
+      });
     });
   }
 
@@ -246,26 +296,33 @@
       </div>
       <div class="contact-actions">
         <button type="button" class="btn btn-primary" id="copyEmailBtn">${icons.copy} ${t().copyEmail}</button>
-        <a class="btn btn-secondary" href="${p.resumeZh}" target="_blank" rel="noopener noreferrer">${icons.download} ${t().downloadZh}</a>
-        <a class="btn btn-secondary" href="${p.resumeEn}" target="_blank" rel="noopener noreferrer">${icons.download} ${t().downloadEn}</a>
+        <button type="button" class="btn btn-secondary" data-resume-preview="zh">${icons.file} ${t().downloadZh}</button>
+        <button type="button" class="btn btn-secondary" data-resume-preview="en">${icons.file} ${t().downloadEn}</button>
       </div>
     `;
 
+    document.getElementById("copyEmailBtn").addEventListener("click", copyEmail);
+    document.getElementById("contactBar").querySelectorAll("[data-resume-preview]").forEach((btn) => {
+      btn.addEventListener("click", () => openResumePreview(btn.dataset.resumePreview));
+    });
+  }
+
+  async function copyEmail() {
     const copyBtn = document.getElementById("copyEmailBtn");
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(p.email);
+    try {
+      await navigator.clipboard.writeText(data.profile.email);
+      if (copyBtn) {
         copyBtn.innerHTML = `${icons.copy} ${t().copied}`;
         setTimeout(() => {
           copyBtn.innerHTML = `${icons.copy} ${t().copyEmail}`;
         }, 1800);
-      } catch {
-        window.location.href = `mailto:${p.email}`;
       }
-    });
+    } catch {
+      window.location.href = `mailto:${data.profile.email}`;
+    }
   }
 
-  // Lightbox
+  // Image Lightbox
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
@@ -289,12 +346,247 @@
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+
+  // Embedded Modal (Archify Interactive HTML & PDF Resume Preview)
+  const embedModal = document.getElementById("embedModal");
+  const embedFrame = document.getElementById("embedFrame");
+  const embedTitle = document.getElementById("embedTitle");
+  const embedNewTab = document.getElementById("embedNewTab");
+  const embedDownload = document.getElementById("embedDownload");
+  const embedClose = document.getElementById("embedClose");
+
+  function openEmbedModal({ url, title, downloadable }) {
+    embedTitle.textContent = title;
+    embedFrame.src = url;
+    embedNewTab.href = url;
+    embedNewTab.textContent = t().openNewTab;
+    embedClose.textContent = t().close;
+    if (downloadable) {
+      embedDownload.href = url;
+      embedDownload.textContent = t().downloadFile;
+      embedDownload.hidden = false;
+    } else {
+      embedDownload.hidden = true;
+    }
+    embedModal.hidden = false;
+    embedClose.focus();
+  }
+
+  function openResumePreview(langCode) {
+    const isZh = langCode === "zh";
+    openEmbedModal({
+      url: isZh ? data.profile.resumeZh : data.profile.resumeEn,
+      title: isZh ? t().previewZhTitle : t().previewEnTitle,
+      downloadable: true
+    });
+  }
+
+  function closeEmbedModal() {
+    embedModal.hidden = true;
+    embedFrame.src = "about:blank";
+  }
+
+  embedClose.addEventListener("click", closeEmbedModal);
+  embedModal.addEventListener("click", (e) => {
+    if (e.target === embedModal) closeEmbedModal();
   });
 
-  // Subtle interactive grid canvas inspired by SimonAKing/HomePage
-  function initGridCanvas() {
+  // Command Palette (Ctrl+K)
+  const cmdModal = document.getElementById("cmdModal");
+  const cmdInput = document.getElementById("cmdInput");
+  const cmdList = document.getElementById("cmdList");
+
+  function getCommands() {
+    const isZh = state.lang === "zh";
+    const items = [
+      ...data.projects.map((p) => ({
+        label: pick(p.title),
+        hint: isZh ? "项目" : "Project",
+        run: () => {
+          state.projectFilter = "all";
+          renderProjects();
+          document.getElementById(`project-${p.id}`)?.scrollIntoView({ behavior: "smooth" });
+        }
+      })),
+      {
+        label: isZh ? "预览中文简历 PDF" : "Preview Chinese Resume PDF",
+        hint: "PDF",
+        run: () => openResumePreview("zh")
+      },
+      {
+        label: isZh ? "预览英文简历 PDF" : "Preview English CV PDF",
+        hint: "PDF",
+        run: () => openResumePreview("en")
+      },
+      {
+        label: isZh ? "切换深色 / 浅色主题" : "Toggle Dark / Light Theme",
+        hint: "Theme",
+        run: () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          localStorage.setItem("portfolio-theme", state.theme);
+          applyTheme();
+        }
+      },
+      {
+        label: isZh ? "切换语言 (中文 / English)" : "Switch Language (ZH / EN)",
+        hint: "Lang",
+        run: () => {
+          state.lang = state.lang === "zh" ? "en" : "zh";
+          renderAll();
+        }
+      },
+      {
+        label: isZh ? `复制邮箱 (${data.profile.email})` : `Copy Email (${data.profile.email})`,
+        hint: "Email",
+        run: () => copyEmail()
+      },
+      {
+        label: "GitHub (@wzsccy)",
+        hint: "Link",
+        run: () => window.open(data.profile.github, "_blank", "noopener,noreferrer")
+      }
+    ];
+    return items;
+  }
+
+  let filteredCmds = [];
+
+  function renderCmdList() {
+    const q = cmdInput.value.trim().toLowerCase();
+    const all = getCommands();
+    filteredCmds = q
+      ? all.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q))
+      : all;
+
+    if (state.cmdIndex >= filteredCmds.length) state.cmdIndex = 0;
+
+    if (!filteredCmds.length) {
+      cmdList.innerHTML = `<div class="cmd-empty">${t().cmdEmpty}</div>`;
+      return;
+    }
+
+    cmdList.innerHTML = filteredCmds
+      .map(
+        (c, i) => `
+          <button type="button" class="cmd-item ${i === state.cmdIndex ? "is-selected" : ""}" role="option" data-cmd-idx="${i}">
+            <span>${c.label}</span>
+            <span class="cmd-item-hint">${c.hint}</span>
+          </button>
+        `
+      )
+      .join("");
+
+    cmdList.querySelectorAll(".cmd-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.cmdIdx);
+        closeCmdModal();
+        filteredCmds[idx]?.run();
+      });
+    });
+  }
+
+  function openCmdModal() {
+    cmdInput.value = "";
+    state.cmdIndex = 0;
+    cmdModal.hidden = false;
+    renderCmdList();
+    cmdInput.focus();
+  }
+
+  function closeCmdModal() {
+    cmdModal.hidden = true;
+  }
+
+  document.getElementById("cmdOpenBtn").addEventListener("click", openCmdModal);
+  cmdInput.addEventListener("input", () => {
+    state.cmdIndex = 0;
+    renderCmdList();
+  });
+  cmdInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      state.cmdIndex = (state.cmdIndex + 1) % Math.max(filteredCmds.length, 1);
+      renderCmdList();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      state.cmdIndex = (state.cmdIndex - 1 + Math.max(filteredCmds.length, 1)) % Math.max(filteredCmds.length, 1);
+      renderCmdList();
+    } else if (e.key === "Enter" && filteredCmds[state.cmdIndex]) {
+      e.preventDefault();
+      const action = filteredCmds[state.cmdIndex];
+      closeCmdModal();
+      action.run();
+    }
+  });
+  cmdModal.addEventListener("click", (e) => {
+    if (e.target === cmdModal) closeCmdModal();
+  });
+
+  // Global keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdModal.hidden) openCmdModal();
+      else closeCmdModal();
+    } else if (e.key === "Escape") {
+      if (!cmdModal.hidden) closeCmdModal();
+      if (!lightbox.hidden) closeLightbox();
+      if (!embedModal.hidden) closeEmbedModal();
+    }
+  });
+
+  // Scroll Progress + Active Nav Spy + Scroll Reveal
+  function initScrollEnhancements() {
+    const progressEl = document.getElementById("scrollProgress");
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      progressEl.style.width = `${(ratio * 100).toFixed(1)}%`;
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll("#navLinks a").forEach((a) => {
+              a.classList.toggle("is-active", a.dataset.navId === id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    );
+    sections.forEach((s) => navObserver.observe(s));
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  // Interactive Sensor-Topology Canvas (Hero)
+  function initHeroCanvas() {
     const canvas = document.getElementById("gridCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -302,7 +594,19 @@
     let width = 0;
     let height = 0;
     const pointer = { x: -999, y: -999 };
-    const step = 40;
+    const step = 44;
+    let nodes = [];
+    let rafId = null;
+
+    function seedNodes() {
+      const count = Math.min(Math.max(Math.floor((width * height) / 26000), 18), 38);
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35
+      }));
+    }
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -312,15 +616,19 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
+      seedNodes();
+      drawFrame();
     }
 
-    function draw() {
+    function drawFrame() {
       ctx.clearRect(0, 0, width, height);
       const styles = getComputedStyle(document.documentElement);
       const lineColor = styles.getPropertyValue("--grid-line").trim();
-      const accentColor = styles.getPropertyValue("--grid-accent").trim();
+      const nodeDot = styles.getPropertyValue("--node-dot").trim();
+      const nodeLink = styles.getPropertyValue("--node-link").trim();
+      const nodeActive = styles.getPropertyValue("--node-active").trim();
 
+      // Subtle architectural grid
       ctx.strokeStyle = lineColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -334,20 +642,52 @@
       }
       ctx.stroke();
 
-      if (!reducedMotion && pointer.x > 0) {
-        const gx = Math.round(pointer.x / step) * step;
-        const gy = Math.round(pointer.y / step) * step;
-        ctx.fillStyle = accentColor;
-        for (let dx = -step; dx <= step; dx += step) {
-          for (let dy = -step; dy <= step; dy += step) {
-            const dist = Math.hypot(gx + dx - pointer.x, gy + dy - pointer.y);
-            if (dist < 72) {
-              ctx.beginPath();
-              ctx.arc(gx + dx + 0.5, gy + dy + 0.5, 2.2, 0, Math.PI * 2);
-              ctx.fill();
-            }
+      // Update & draw topology nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!reducedMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+        }
+
+        // Links between nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < 130) {
+            ctx.strokeStyle = nodeLink;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.stroke();
           }
         }
+
+        // Pointer proximity link
+        const dp = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+        if (dp < 150) {
+          ctx.strokeStyle = nodeActive;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = dp < 150 ? nodeActive : nodeDot;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, dp < 150 ? 2.6 : 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      drawFrame();
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(loop);
       }
     }
 
@@ -356,17 +696,19 @@
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
-      draw();
+      if (reducedMotion) drawFrame();
     });
     canvas.parentElement.addEventListener("mouseleave", () => {
       pointer.x = -999;
       pointer.y = -999;
-      draw();
+      if (reducedMotion) drawFrame();
     });
 
-    const observer = new MutationObserver(draw);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     resize();
+    if (!reducedMotion) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(loop);
+    }
   }
 
   function renderAll() {
@@ -392,5 +734,6 @@
 
   applyTheme();
   renderAll();
-  initGridCanvas();
+  initScrollEnhancements();
+  initHeroCanvas();
 })();

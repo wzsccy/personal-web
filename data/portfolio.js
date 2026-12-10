@@ -10,6 +10,15 @@ window.PORTFOLIO_DATA = {
       en: "Undergraduate in Data Science & Big Data Technology at Hefei University, focused on Python/Node.js automation, multimodal deep learning, and AI-assisted software engineering."
     },
     location: { zh: "安徽 · 合肥", en: "Hefei, China" },
+    avatar: "assets/avatar.jpg",
+    terminalLine: {
+      zh: "ready · hefei · automotive-software / ai-engineering",
+      en: "ready · hefei · automotive-software / ai-engineering"
+    },
+    cardSub: {
+      zh: "合肥大学 · 数据科学与大数据技术 · 2027 届",
+      en: "Hefei University · Data Science & Big Data · '27"
+    },
     email: "scm25253@gmail.com",
     github: "https://github.com/wzsccy",
     githubHandle: "wzsccy",
@@ -73,7 +82,14 @@ window.PORTFOLIO_DATA = {
       contactTitle: "联系与简历获取",
       copyEmail: "复制邮箱",
       copied: "已复制",
-      close: "关闭"
+      close: "关闭",
+      openNewTab: "新标签页打开",
+      downloadFile: "下载 PDF",
+      previewZhTitle: "中文简历预览 · 苗世超",
+      previewEnTitle: "English Resume Preview · Miao Shichao",
+      cmdPlaceholder: "搜索项目、切换主题/语言或打开简历…",
+      cmdEmpty: "没有匹配的快捷操作",
+      cmdButton: "快捷命令"
     },
     en: {
       viewProjects: "Explore Projects",
@@ -107,7 +123,14 @@ window.PORTFOLIO_DATA = {
       contactTitle: "Contact & Resume",
       copyEmail: "Copy Email",
       copied: "Copied",
-      close: "Close"
+      close: "Close",
+      openNewTab: "Open in New Tab",
+      downloadFile: "Download PDF",
+      previewZhTitle: "Chinese Resume Preview · Miao Shichao",
+      previewEnTitle: "English Resume Preview · Miao Shichao",
+      cmdPlaceholder: "Jump to project, toggle theme/lang, or open resume...",
+      cmdEmpty: "No matching commands",
+      cmdButton: "Commands"
     }
   },
 
@@ -167,6 +190,8 @@ window.PORTFOLIO_DATA = {
       id: "chongya",
       kind: "gui",
       period: "2025.12",
+      windowTitle: "app.py — Tkinter Desktop",
+      runtimeTag: "Python 3.10 · Subprocess Isolated",
       title: {
         zh: "冲压工艺仿真后处理与参数优选工具",
         en: "Stamping Simulation Post-Processing & Parameter Optimizer"
@@ -257,6 +282,8 @@ window.PORTFOLIO_DATA = {
       id: "yolov5",
       kind: "gui",
       period: "2026.06",
+      windowTitle: "window.py — Shoebill Vision v6.0",
+      runtimeTag: "PyQt5 · CUDA:0 GPU",
       title: {
         zh: "Shoebill Vision · 基于 YOLOv5 的鲸头鹳 AI 识别平台",
         en: "Shoebill Vision: YOLOv5 Wildlife Bird Detection Platform"
