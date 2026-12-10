@@ -1,0 +1,6 @@
+# Exclude unmasked original certificates & local scratch files
+获奖证书/
+.archify/
+简历.pdf
+Miao_Shichao_English_Resume.pdf
+assets/diagrams/*.json
