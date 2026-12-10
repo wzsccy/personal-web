@@ -6,8 +6,8 @@
 
 - **目标岗位匹配**：基于 [TurnX-alt/vw-jd-query](https://github.com/TurnX-alt/vw-jd-query) 缓存池（VCTC / CARIAD 合肥 63 条实习岗），展示本科可投研发/测试岗位的真实匹配得分与项目对标。
 - **项目作品（4 项）**：
-  - 有桌面界面：`chongya-gongyi-zhineng-youhua` 展示真实 Tkinter 运行界面截图。
-  - 无前端界面：`MISA`、`experiment-report-gen`、`work` 均采用 `archify` 技能生成并校验通过的浅/深双主题流程图（SVG 预览 + 交互式 HTML 视图）。
+  - 有桌面界面：`chongya-gongyi-zhineng-youhua`（Tkinter）与 `Shoebill Vision / YOLOv5`（PyQt5）展示真实运行界面截图。
+  - 无前端界面：`MISA`、`experiment-report-gen` 采用 `archify` 技能生成并校验通过的浅/深双主题流程图（SVG 预览 + 交互式 HTML 视图）。
 - **竞赛荣誉与证书**：4 项省级获奖证书原件（数学建模证书已旋正，蓝桥杯证书身份证号已脱敏）。
 - **双语与主题**：支持中英双语切换、浅色/深色模式切换与中英文 PDF 简历直接下载。
 

@@ -56,8 +56,8 @@ window.PORTFOLIO_DATA = {
       openJd: "查看原招录链接",
       projectsTitle: "项目作品",
       filterAll: "全部 (4)",
-      filterGui: "桌面界面截图 (1)",
-      filterDiagram: "Archify 流程图 (3)",
+      filterGui: "桌面界面截图 (2)",
+      filterDiagram: "Archify 流程图 (2)",
       visualGui: "真实运行界面截图",
       visualDiagram: "Archify 校验流程图",
       zoomImage: "放大查看",
@@ -92,8 +92,8 @@ window.PORTFOLIO_DATA = {
       openJd: "Open Moka JD",
       projectsTitle: "Selected Projects",
       filterAll: "All (4)",
-      filterGui: "Live GUI Screenshot (1)",
-      filterDiagram: "Archify Workflow (3)",
+      filterGui: "Live GUI Screenshot (2)",
+      filterDiagram: "Archify Workflow (2)",
       visualGui: "Real Desktop GUI Screenshot",
       visualDiagram: "Archify Validated Workflow",
       zoomImage: "Inspect",
@@ -212,8 +212,8 @@ window.PORTFOLIO_DATA = {
         ]
       },
       mapping: {
-        zh: "「冲压仿真工具」（Excel 批量回写）、「experiment-report-gen」（Word 自动生成）与「work」（Excel 名单核查）均面向真实办公与工程提效场景。",
-        en: "Directly backed by the Stamping Optimizer (Excel automation), experiment-report-gen (Word automation), and work (Excel roster verification)."
+        zh: "「冲压仿真工具」（Excel 批量回写）、「experiment-report-gen」（Word 自动生成）与「Shoebill Vision」（PyQt5 桌面检测与记录管理）均面向真实工程与业务提效场景。",
+        en: "Directly backed by the Stamping Optimizer (Excel automation), experiment-report-gen (Word automation), and Shoebill Vision (PyQt5 desktop detection & record management)."
       }
     }
   ],
@@ -310,34 +310,34 @@ window.PORTFOLIO_DATA = {
       interactiveUrl: "assets/diagrams/exp-report-workflow.html"
     },
     {
-      id: "work",
-      kind: "diagram",
-      period: "2026.01",
+      id: "yolov5",
+      kind: "gui",
+      period: "2026.06",
       title: {
-        zh: "班级作业提交自动核查脚本",
-        en: "Automated Assignment Submission Checker"
+        zh: "Shoebill Vision · 基于 YOLOv5 的鲸头鹳 AI 识别平台",
+        en: "Shoebill Vision: YOLOv5 Wildlife Bird Detection Platform"
       },
       summary: {
-        zh: "针对日常高频人工核对痛点编写的轻量 Python 自动化脚本，自动比对 Excel 班级成员表与本地提交目录，秒级定位未交作业名单与缺交人数。",
-        en: "A lightweight Python + Pandas automation utility that cross-checks class Excel rosters against submission folders to flag missing assignments in seconds."
+        zh: "基于 PyTorch YOLOv5 与 PyQt5 打造的野生鸟类目标检测桌面平台，打通数据爬取、自动标注、数据增强、GPU 训练与实时可视化识别全流程。",
+        en: "A PyTorch YOLOv5 + PyQt5 desktop detection platform covering image collection, auto-annotation, augmentation, CUDA training, and real-time visual inference."
       },
       highlights: {
         zh: [
-          "使用 Pandas 读取并清洗 Excel 名单（去空值、标准化字符串与首尾空格）",
-          "按 .zip / .rar / .py / .doc / .docx 扩展名过滤有效提交文件，执行姓名子串包含核查",
-          "31 行清晰代码替代重复人工清点，可直接复用于各门课程实验提交检查"
+          "设计深色高对比 PyQt5 桌面工作台，支持图片识别、摄像头/视频实时识别与识别记录管理",
+          "自建数据采集、数据增强（data_augmentation.py）与自定义模型训练链路（RTX 4060 CUDA 推理加速）",
+          "支持检测置信度分级、干扰风险评估与 ONNX / TorchScript 多后端模型导出"
         ],
         en: [
-          "Uses Pandas to parse and normalize Excel roster names (handling nulls and stray whitespace)",
-          "Filters valid submission extensions (.zip, .rar, .py, .doc, .docx) and performs roster-to-file matching",
-          "Concise 31-line script eliminating repetitive manual checks across coursework submissions"
+          "Built a custom dark-theme PyQt5 desktop workbench supporting image inference, live video/webcam detection, and detection history",
+          "Implemented end-to-end data collection, augmentation, and custom YOLOv5s training with CUDA GPU acceleration",
+          "Includes confidence-tier evaluation, disturbance risk assessment, and ONNX/TorchScript model export"
         ]
       },
-      stack: ["Python", "Pandas", "OpenPyXL", "File Automation"],
+      stack: ["Python", "PyTorch", "YOLOv5", "PyQt5", "OpenCV", "CUDA"],
       repoUrl: null,
-      imageLight: "assets/diagrams/work-workflow-light.svg",
-      imageDark: "assets/diagrams/work-workflow-dark.svg",
-      interactiveUrl: "assets/diagrams/work-workflow.html"
+      imageLight: "assets/projects/yolov5-gui.png",
+      imageDark: "assets/projects/yolov5-gui.png",
+      interactiveUrl: null
     }
   ],
 
